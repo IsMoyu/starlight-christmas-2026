@@ -1,0 +1,3008 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="description" content="一封来自平安夜星河的专属圣诞礼盒，点亮圣诞树，亲手拆开给小小余的三重惊喜 ✨" />
+  <meta name="theme-color" content="#030712" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="星河圣诞夜 · 致小小余的专属礼盒" />
+  <meta property="og:description" content="驯鹿雪橇已掠过极光，轻点星芒点亮圣诞树，亲手拆开你的平安夜惊喜 ✨" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050c1d'/%3E%3Cpolygon points='32,6 37,26 58,32 37,38 32,58 27,38 6,32 27,26' fill='%23f5ca74'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <title>星河圣诞夜 · 致小小余的专属礼盒</title>
+  <style>
+    :root {
+      --obsidian: #030712;
+      --midnight: #071226;
+      --gold: #f5ca74;
+      --gold-bright: #fff0c2;
+      --gold-deep: #b8822d;
+      --cyan: #3ee4d6;
+      --violet: #7f6bff;
+      --crimson: #e0314b;
+      --rose-glow: #ff5e7e;
+      --ice: #e8f3ff;
+      --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
+      --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--obsidian);
+      color: var(--ice);
+      font-family: var(--sans);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    #stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 50% 18%, #0e2246 0%, #050c1d 55%, #02050e 100%);
+    }
+
+    #scene-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: manipulation;
+    }
+
+    /* Cinematic Minimal Header */
+    .sky-header {
+      position: fixed;
+      top: max(18px, env(safe-area-inset-top));
+      left: 24px;
+      z-index: 20;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(-8px);
+      transition: opacity 1.1s ease, transform 1.1s ease;
+    }
+
+    .sky-header.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .sky-title {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(20px, 2.8vw, 30px);
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      background: linear-gradient(120deg, #fff6d9 0%, #f5ca74 48%, #d4963a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 16px rgba(245, 202, 116, 0.35));
+    }
+
+    .sky-subtitle {
+      margin: 6px 0 0;
+      font-size: clamp(11.5px, 1.3vw, 13px);
+      letter-spacing: 0.18em;
+      color: rgba(224, 238, 255, 0.65);
+    }
+
+    /* Sleek Glass Top-Right Pills */
+    .top-controls {
+      position: fixed;
+      top: max(16px, env(safe-area-inset-top));
+      right: 18px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 202, 116, 0.3);
+      background: rgba(5, 12, 28, 0.58);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--gold-bright);
+      font-family: var(--sans);
+      font-size: 12.5px;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.25s ease, border-color 0.25s ease, opacity 0.4s ease, box-shadow 0.25s ease;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .icon-pill:hover {
+      background: rgba(16, 34, 68, 0.78);
+      border-color: rgba(245, 202, 116, 0.75);
+      box-shadow: 0 0 18px rgba(245, 202, 116, 0.24);
+      transform: translateY(-1px);
+    }
+
+    .icon-pill.hidden-pill {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-6px);
+    }
+
+    .icon-pill svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .music-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+
+    .music-bars span {
+      width: 2px;
+      border-radius: 2px;
+      background: var(--gold);
+      height: 4px;
+    }
+
+    .icon-pill.playing .music-bars span:nth-child(1) { animation: eqBar 0.65s ease-in-out infinite alternate; }
+    .icon-pill.playing .music-bars span:nth-child(2) { animation: eqBar 0.48s ease-in-out 0.18s infinite alternate; }
+    .icon-pill.playing .music-bars span:nth-child(3) { animation: eqBar 0.74s ease-in-out 0.08s infinite alternate; }
+
+    @keyframes eqBar {
+      from { height: 3px; }
+      to { height: 12px; }
+    }
+
+    /* Bottom Luminous Story Bar */
+    .story-prompt {
+      position: fixed;
+      left: 50%;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(16px);
+      z-index: 25;
+      max-width: min(92vw, 560px);
+      width: fit-content;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 202, 116, 0.34);
+      background: linear-gradient(135deg, rgba(6, 15, 34, 0.78), rgba(14, 24, 48, 0.72));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: var(--gold-bright);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-align: center;
+      white-space: nowrap;
+      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.55), 0 0 24px rgba(62, 228, 214, 0.1);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .story-prompt.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .prompt-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      margin-right: 9px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan), 0 0 18px var(--gold);
+      vertical-align: middle;
+      animation: dotPulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { transform: scale(0.85); opacity: 0.6; }
+      50% { transform: scale(1.35); opacity: 1; }
+    }
+
+    /* Floating Luxury Toast */
+    .egg-toast {
+      position: fixed;
+      left: 50%;
+      top: max(74px, calc(env(safe-area-inset-top) + 60px));
+      transform: translateX(-50%) translateY(-10px) scale(0.96);
+      z-index: 35;
+      width: min(90vw, 400px);
+      padding: 14px 20px;
+      border-radius: 16px;
+      border: 1px solid rgba(245, 202, 116, 0.48);
+      background: linear-gradient(160deg, rgba(8, 18, 40, 0.92), rgba(5, 10, 24, 0.94));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65), 0 0 28px rgba(245, 202, 116, 0.14);
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .egg-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    .egg-toast-title {
+      font-family: var(--serif);
+      font-size: 15px;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      margin-bottom: 5px;
+    }
+
+    .egg-toast-msg {
+      font-size: 13px;
+      line-height: 1.7;
+      color: rgba(232, 243, 255, 0.92);
+    }
+
+    /* ============================================================
+       SVG CINEMATIC MOTION & GLOW KEYFRAMES
+       ============================================================ */
+    .interactive { cursor: pointer; }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.22; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+    .star-twinkle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: twinkle var(--dur, 3s) ease-in-out var(--delay, 0s) infinite;
+    }
+
+    @keyframes auroraCurtainA {
+      0%, 100% { transform: translateX(-35px) scaleY(1); opacity: 0.55; }
+      50% { transform: translateX(40px) scaleY(1.16); opacity: 0.85; }
+    }
+    @keyframes auroraCurtainB {
+      0%, 100% { transform: translateX(35px) scaleY(1.08); opacity: 0.42; }
+      50% { transform: translateX(-42px) scaleY(0.92); opacity: 0.74; }
+    }
+    .aurora-a { animation: auroraCurtainA 10s ease-in-out infinite; transform-origin: center; }
+    .aurora-b { animation: auroraCurtainB 13s ease-in-out infinite; transform-origin: center; }
+
+    /* Rotating Celestial Starburst Topper */
+    #tree-star-group .star-core {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.6s ease, filter 0.6s ease;
+    }
+    #tree-star-group .star-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spinSlow 18s linear infinite;
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    #tree-star-group.invite-pulse .star-core {
+      animation: starPulse 1.9s ease-in-out infinite;
+    }
+    @keyframes starPulse {
+      0%, 100% { transform: scale(0.95); filter: drop-shadow(0 0 12px rgba(245, 202, 116, 0.7)); }
+      50% { transform: scale(1.18); filter: drop-shadow(0 0 32px rgba(255, 240, 194, 1)); }
+    }
+    #tree-star-group.lit .star-core {
+      animation: starRadiant 3.2s ease-in-out infinite;
+    }
+    @keyframes starRadiant {
+      0%, 100% { transform: scale(1.08); filter: drop-shadow(0 0 24px rgba(255, 236, 168, 0.95)); }
+      50% { transform: scale(1.22); filter: drop-shadow(0 0 44px rgba(255, 245, 200, 1)); }
+    }
+
+    /* Laser-Drawn Golden Spiral Light Ribbon on Tree */
+    .spiral-ribbon {
+      stroke-dasharray: 2400;
+      stroke-dashoffset: 2400;
+      transition: stroke-dashoffset 2.1s cubic-bezier(0.22, 0.75, 0.25, 1), opacity 0.6s ease;
+      opacity: 0.14;
+    }
+    .spiral-ribbon.lit {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+    .spiral-ribbon-glow {
+      stroke-dasharray: 2400;
+      stroke-dashoffset: 2400;
+      transition: stroke-dashoffset 2.1s cubic-bezier(0.22, 0.75, 0.25, 1), opacity 0.8s ease;
+      opacity: 0;
+    }
+    .spiral-ribbon-glow.lit {
+      stroke-dashoffset: 0;
+      opacity: 0.72;
+    }
+
+    /* Tree Crystal Nodes */
+    .tree-node {
+      opacity: 0.12;
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .tree-node.lit {
+      opacity: 1;
+      animation: nodeGlow var(--dur, 2.2s) ease-in-out var(--delay, 0s) infinite;
+    }
+    @keyframes nodeGlow {
+      0%, 100% { opacity: 0.65; transform: scale(0.88); }
+      50% { opacity: 1; transform: scale(1.3); }
+    }
+
+    /* Ethereal Starlight Stag (星光灵鹿) */
+    #stag-visual {
+      transform-box: fill-box;
+      transform-origin: 50% 90%;
+      animation: stagBreathe 4.2s ease-in-out infinite;
+    }
+    @keyframes stagBreathe {
+      0%, 100% { filter: drop-shadow(0 0 12px rgba(62, 228, 214, 0.45)); }
+      50% { filter: drop-shadow(0 0 24px rgba(245, 202, 116, 0.72)); }
+    }
+    #stag-visual.stag-surge {
+      animation: stagSurge 0.85s cubic-bezier(0.22, 1.2, 0.36, 1);
+    }
+    @keyframes stagSurge {
+      0% { transform: scale(1); filter: drop-shadow(0 0 18px rgba(62, 228, 214, 0.8)); }
+      35% { transform: translateY(-10px) scale(1.05); filter: drop-shadow(0 0 38px rgba(255, 234, 165, 1)); }
+      100% { transform: scale(1); filter: drop-shadow(0 0 18px rgba(62, 228, 214, 0.55)); }
+    }
+
+    /* Luxury Hero Gift Box */
+    #hero-gift {
+      transform-box: fill-box;
+      transform-origin: 50% 92%;
+      opacity: 0;
+      pointer-events: none;
+    }
+    #hero-gift.landed {
+      opacity: 1;
+      pointer-events: auto;
+      animation: giftDropIn 0.9s cubic-bezier(0.22, 1.24, 0.36, 1) forwards;
+    }
+    @keyframes giftDropIn {
+      0% { opacity: 0; transform: translateY(-48px) scale(0.7); }
+      60% { opacity: 1; transform: translateY(3px) scale(1.05, 0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    #hero-gift-aura {
+      transform-box: fill-box;
+      transform-origin: center;
+      opacity: 0.25;
+    }
+    #hero-gift.ready-glow #hero-gift-aura {
+      animation: auraBreathe 2s ease-in-out infinite;
+    }
+    @keyframes auraBreathe {
+      0%, 100% { opacity: 0.45; transform: scale(0.94); }
+      50% { opacity: 1; transform: scale(1.14); }
+    }
+    #hero-gift.shaking {
+      animation: giftEnergyShake 0.46s ease-in-out;
+    }
+    @keyframes giftEnergyShake {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-4deg) scale(1.06, 0.94); }
+      45% { transform: rotate(4deg) scale(0.96, 1.07); }
+      75% { transform: rotate(-2.5deg) scale(1.04, 0.97); }
+    }
+    #hero-gift-lid {
+      transform-box: fill-box;
+      transform-origin: 85% 90%;
+      transition: transform 0.78s cubic-bezier(0.22, 1.28, 0.36, 1), opacity 0.6s ease;
+    }
+    #hero-gift.opened #hero-gift-lid {
+      transform: translate(42px, -68px) rotate(36deg);
+    }
+    #hero-ribbon-bow {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+    #hero-gift.untying #hero-ribbon-bow,
+    #hero-gift.opened #hero-ribbon-bow {
+      transform: translateY(-34px) scale(1.25);
+      opacity: 0;
+    }
+    #hero-open-beam {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    #hero-gift.opened #hero-open-beam {
+      opacity: 0.96;
+      transform: scaleY(1.08);
+    }
+
+    /* Side Crystal Gift Cubes */
+    .side-gift {
+      transform-box: fill-box;
+      transform-origin: 50% 90%;
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+    .side-gift:hover {
+      transform: translateY(-4px) scale(1.05);
+      filter: drop-shadow(0 0 14px rgba(245, 202, 116, 0.65));
+    }
+    .side-gift-lid {
+      transform-box: fill-box;
+      transform-origin: 20% 90%;
+      transition: transform 0.48s cubic-bezier(0.22, 1.3, 0.36, 1);
+    }
+    .side-gift.popped .side-gift-lid {
+      transform: translate(-12px, -22px) rotate(-28deg);
+    }
+
+    /* Lake Water Shimmer */
+    @keyframes lakeShimmer {
+      0%, 100% { transform: scaleX(0.95); opacity: 0.35; }
+      50% { transform: scaleX(1.06); opacity: 0.72; }
+    }
+    .lake-ripple {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: lakeShimmer var(--dur, 4.5s) ease-in-out var(--delay, 0s) infinite;
+    }
+
+    /* Sleigh gallop */
+    @keyframes stagLeapA { 0%, 100% { transform: rotate(-22deg); } 50% { transform: rotate(24deg); } }
+    @keyframes stagLeapB { 0%, 100% { transform: rotate(22deg); } 50% { transform: rotate(-22deg); } }
+    .sleigh-leg-f { transform-box: fill-box; transform-origin: top center; animation: stagLeapA 0.34s ease-in-out infinite; }
+    .sleigh-leg-b { transform-box: fill-box; transform-origin: top center; animation: stagLeapB 0.34s ease-in-out infinite; }
+
+    /* ============================================================
+       ACT 3: BLACK-GOLD LUXURY KEEPSAKE SHOWCASE
+       ============================================================ */
+    .keepsake-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: max(14px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom));
+      background: radial-gradient(circle at 50% 35%, rgba(15, 29, 60, 0.74), rgba(2, 5, 14, 0.88));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+    }
+
+    .keepsake-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .keepsake-shell {
+      position: relative;
+      width: min(100%, 600px);
+      max-height: min(90dvh, 740px);
+      display: flex;
+      flex-direction: column;
+      border-radius: 24px;
+      border: 1px solid rgba(245, 202, 116, 0.38);
+      background: linear-gradient(165deg, rgba(10, 19, 38, 0.96) 0%, rgba(4, 8, 18, 0.98) 100%);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.78), 0 0 42px rgba(245, 202, 116, 0.12), inset 0 1px 0 rgba(255, 240, 194, 0.24);
+      overflow: hidden;
+      transform: translateY(28px) scale(0.94);
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .keepsake-backdrop.open .keepsake-shell {
+      transform: translateY(0) scale(1);
+    }
+
+    .keepsake-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px 12px;
+      border-bottom: 1px solid rgba(245, 202, 116, 0.14);
+      flex-shrink: 0;
+    }
+
+    .keepsake-heading {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 17px;
+      letter-spacing: 0.12em;
+      background: linear-gradient(120deg, #fff5d6, #f5ca74);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .close-keepsake-btn {
+      height: 32px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 202, 116, 0.28);
+      background: rgba(255, 255, 255, 0.04);
+      color: rgba(232, 243, 255, 0.85);
+      font-size: 12.5px;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .close-keepsake-btn:hover {
+      border-color: rgba(245, 202, 116, 0.7);
+      background: rgba(245, 202, 116, 0.12);
+      color: #fff;
+    }
+
+    .keepsake-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 12px 20px 10px;
+      flex-shrink: 0;
+    }
+
+    .ks-tab {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 8px;
+      border-radius: 12px;
+      border: 1px solid rgba(245, 202, 116, 0.16);
+      background: rgba(255, 255, 255, 0.03);
+      color: rgba(224, 236, 255, 0.65);
+      font-size: 13px;
+      font-family: var(--sans);
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .ks-tab:hover {
+      color: var(--ice);
+      border-color: rgba(245, 202, 116, 0.4);
+    }
+
+    .ks-tab.active {
+      background: linear-gradient(135deg, rgba(245, 202, 116, 0.2), rgba(62, 228, 214, 0.12));
+      border-color: rgba(245, 202, 116, 0.75);
+      color: var(--gold-bright);
+      box-shadow: 0 0 18px rgba(245, 202, 116, 0.16);
+    }
+
+    .ks-tab svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+    .keepsake-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 20px 22px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(245, 202, 116, 0.28) transparent;
+    }
+
+    .ks-panel { display: none; animation: panelIn 0.4s ease; }
+    .ks-panel.active { display: block; }
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---- TAB 1: OBSIDIAN & GOLD-FOIL SEALED LETTER ---- */
+    .envelope-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 14px 4px 6px;
+    }
+
+    .sealed-envelope {
+      position: relative;
+      width: min(100%, 400px);
+      aspect-ratio: 16 / 10.5;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #131f3b 0%, #091022 55%, #16142c 100%);
+      border: 1.5px solid rgba(245, 202, 116, 0.55);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65), 0 0 32px rgba(245, 202, 116, 0.14);
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .sealed-envelope:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.72), 0 0 42px rgba(245, 202, 116, 0.28);
+    }
+
+    .envelope-svg-bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+    .envelope-to {
+      position: absolute;
+      top: 18px;
+      left: 24px;
+      font-family: var(--serif);
+      font-size: 14.5px;
+      letter-spacing: 0.12em;
+      color: var(--gold-bright);
+    }
+
+    .wax-seal-btn {
+      position: absolute;
+      left: 50%;
+      top: 55%;
+      transform: translate(-50%, -50%);
+      width: 82px;
+      height: 82px;
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      filter: drop-shadow(0 0 18px rgba(245, 202, 116, 0.55));
+      transition: transform 0.28s ease;
+    }
+
+    .wax-seal-btn:hover { transform: translate(-50%, -50%) scale(1.1); }
+
+    .envelope-hint {
+      margin-top: 16px;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      color: var(--gold-bright);
+      opacity: 0.88;
+    }
+
+    .letter-card {
+      display: none;
+      position: relative;
+      padding: 28px 26px 24px;
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 85% 12%, rgba(245, 202, 116, 0.12), transparent 45%),
+        radial-gradient(circle at 12% 90%, rgba(62, 228, 214, 0.08), transparent 45%),
+        linear-gradient(160deg, #0d172e 0%, #070d1c 100%);
+      color: var(--ice);
+      border: 1px solid rgba(245, 202, 116, 0.52);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.58), inset 0 0 0 6px rgba(245, 202, 116, 0.06);
+      animation: unfoldLetter 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .letter-card.opened { display: block; }
+    @keyframes unfoldLetter {
+      from { opacity: 0; transform: translateY(18px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .letter-ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      color: var(--gold);
+      font-size: 11.5px;
+      letter-spacing: 0.24em;
+    }
+    .letter-ornament::before,
+    .letter-ornament::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(245, 202, 116, 0.5), transparent);
+    }
+
+    .letter-salutation {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--gold-bright);
+      margin: 0 0 16px;
+      letter-spacing: 0.1em;
+    }
+
+    .letter-body p {
+      margin: 0 0 14px;
+      font-family: var(--serif);
+      font-size: 15.5px;
+      line-height: 1.92;
+      color: rgba(235, 243, 255, 0.9);
+      text-indent: 2em;
+    }
+
+    .letter-sign {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(245, 202, 116, 0.28);
+      text-align: right;
+      font-family: var(--serif);
+    }
+
+    .letter-sign-name {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+    }
+
+    .letter-sign-date {
+      margin-top: 5px;
+      font-size: 12px;
+      color: rgba(224, 236, 255, 0.56);
+      letter-spacing: 0.1em;
+    }
+
+    .letter-actions {
+      display: flex;
+      justify-content: center;
+      margin-top: 18px;
+    }
+
+    .lux-btn {
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 232, 168, 0.72);
+      background: linear-gradient(125deg, #f5ca74 0%, #d4963a 100%);
+      color: #1a1004;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(245, 202, 116, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .lux-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 30px rgba(245, 202, 116, 0.48);
+    }
+
+    /* ---- TAB 2: CELESTIAL ARMILLARY SNOW GLOBE ---- */
+    .globe-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 4px 0 6px;
+    }
+
+    .globe-svg-box {
+      width: min(295px, 76vw);
+      cursor: pointer;
+    }
+
+    .globe-svg-box.shaking {
+      animation: globeShake 0.62s ease-in-out;
+    }
+
+    @keyframes globeShake {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-8deg) translateX(-4px); }
+      40% { transform: rotate(8deg) translateX(4px); }
+      65% { transform: rotate(-5deg); }
+      85% { transform: rotate(3deg); }
+    }
+
+    .armillary-ring-1 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spinSlow 24s linear infinite;
+    }
+    .armillary-ring-2 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spinReverse 32s linear infinite;
+    }
+    @keyframes spinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    .globe-wish-box {
+      margin-top: 8px;
+      width: min(100%, 440px);
+      min-height: 54px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(245, 202, 116, 0.34);
+      background: rgba(245, 202, 116, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: var(--serif);
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--gold-bright);
+      letter-spacing: 0.06em;
+      transition: opacity 0.3s ease;
+    }
+
+    .globe-controls {
+      margin-top: 14px;
+    }
+
+    /* ---- TAB 3: BLACK-GOLD METALLIC VIP PRIVILEGE CARDS ---- */
+    .voucher-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: rgba(224, 236, 255, 0.74);
+    }
+    .voucher-summary strong { color: var(--gold); }
+
+    .voucher-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .voucher-ticket {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 17px 18px;
+      border-radius: 16px;
+      background:
+        linear-gradient(125deg, rgba(245, 202, 116, 0.14) 0%, rgba(16, 25, 48, 0.94) 38%, rgba(8, 13, 28, 0.98) 100%);
+      border: 1px solid rgba(245, 202, 116, 0.45);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 240, 194, 0.22);
+      overflow: hidden;
+      transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .voucher-ticket::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 25%, rgba(255, 240, 194, 0.11) 48%, transparent 70%);
+      transform: translateX(-100%);
+      transition: transform 0.75s ease;
+      pointer-events: none;
+    }
+
+    .voucher-ticket:hover::before {
+      transform: translateX(100%);
+    }
+
+    .voucher-ticket:hover {
+      transform: translateY(-2px);
+      border-color: rgba(245, 202, 116, 0.85);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.56), 0 0 22px rgba(245, 202, 116, 0.18);
+    }
+
+    .voucher-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .voucher-tag {
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 202, 116, 0.45);
+      background: rgba(245, 202, 116, 0.12);
+      color: var(--gold-bright);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+    }
+
+    .voucher-code {
+      font-size: 11px;
+      color: rgba(224, 236, 255, 0.48);
+      letter-spacing: 0.12em;
+    }
+
+    .voucher-title {
+      margin: 0 0 6px;
+      font-family: var(--serif);
+      font-size: 16.5px;
+      font-weight: 600;
+      color: #fff6dc;
+      letter-spacing: 0.06em;
+    }
+
+    .voucher-desc {
+      margin: 0 0 7px;
+      font-size: 13px;
+      line-height: 1.65;
+      color: rgba(224, 236, 255, 0.78);
+    }
+
+    .voucher-valid {
+      font-size: 11.5px;
+      color: rgba(245, 202, 116, 0.68);
+      letter-spacing: 0.05em;
+    }
+
+    .voucher-stub {
+      padding-left: 16px;
+      border-left: 1px dashed rgba(245, 202, 116, 0.34);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 92px;
+    }
+
+    .claim-btn {
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 236, 178, 0.72);
+      background: linear-gradient(135deg, #f5ca74, #c98a2c);
+      color: #1c1104;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 16px rgba(245, 202, 116, 0.28);
+      transition: transform 0.2s ease;
+    }
+
+    .claim-btn:hover { transform: scale(1.05); }
+
+    .stamp-seal {
+      display: none;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      color: var(--gold-bright);
+      font-family: var(--serif);
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.3;
+      text-align: center;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      transform: rotate(-12deg);
+      box-shadow: 0 0 18px rgba(245, 202, 116, 0.35), inset 0 0 0 3px rgba(245, 202, 116, 0.22);
+      background: radial-gradient(circle, rgba(245, 202, 116, 0.18), rgba(224, 49, 75, 0.12));
+    }
+
+    .voucher-ticket.claimed .claim-btn { display: none; }
+    .voucher-ticket.claimed .stamp-seal {
+      display: flex;
+      animation: stampFlash 0.45s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+
+    @keyframes stampFlash {
+      0% { opacity: 0; transform: scale(2.1) rotate(-28deg); }
+      70% { opacity: 1; transform: scale(0.92) rotate(-10deg); }
+      100% { opacity: 1; transform: scale(1) rotate(-12deg); }
+    }
+
+    .all-claimed-banner {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(245, 202, 116, 0.18), rgba(62, 228, 214, 0.14));
+      border: 1px solid rgba(245, 202, 116, 0.55);
+      text-align: center;
+      font-family: var(--serif);
+      font-size: 14px;
+      color: var(--gold-bright);
+      letter-spacing: 0.08em;
+    }
+    .all-claimed-banner.show { display: block; animation: panelIn 0.45s ease; }
+
+    @media (max-width: 520px) {
+      .sky-header { left: 16px; top: max(14px, env(safe-area-inset-top)); }
+      .top-controls { right: 12px; top: max(14px, env(safe-area-inset-top)); gap: 6px; }
+      .icon-pill { height: 34px; padding: 0 11px; font-size: 12px; }
+      .story-prompt {
+        font-size: 12px;
+        line-height: 1.5;
+        padding: 8px 14px;
+        border-radius: 16px;
+        white-space: normal;
+        bottom: max(14px, env(safe-area-inset-bottom));
+      }
+      .keepsake-shell { border-radius: 20px; max-height: 91dvh; }
+      .keepsake-tabs { padding: 10px 12px 8px; gap: 6px; }
+      .ks-tab { font-size: 12px; padding: 8px 5px; }
+      .keepsake-body { padding: 10px 14px 18px; }
+      .letter-card { padding: 22px 18px 18px; }
+      .letter-body p { font-size: 14.5px; }
+      .voucher-ticket { grid-template-columns: 1fr; gap: 10px; padding: 14px 16px; }
+      .voucher-stub {
+        padding-left: 0;
+        padding-top: 10px;
+        border-left: none;
+        border-top: 1px dashed rgba(245, 202, 116, 0.3);
+        justify-content: flex-end;
+      }
+      .stamp-seal { width: 60px; height: 60px; font-size: 10.5px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.15s !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <!-- Top Left Poetic Header -->
+    <header class="sky-header" id="sky-header">
+      <h1 class="sky-title" id="sky-title">星河圣诞夜</h1>
+      <p class="sky-subtitle" id="sky-subtitle">2026 平安夜 · 致小小余</p>
+    </header>
+
+    <!-- Top Right Glass Controls -->
+    <div class="top-controls">
+      <button type="button" class="icon-pill hidden-pill" id="reopen-gift-btn" aria-label="再次打开专属礼盒">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="8" width="18" height="4" rx="1"></rect>
+          <path d="M12 8v13"></path>
+          <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path>
+          <path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"></path>
+        </svg>
+        <span>专属礼盒</span>
+      </button>
+      <button type="button" class="icon-pill" id="music-toggle-btn" aria-label="八音盒音效开关">
+        <span class="music-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span id="music-label">八音盒</span>
+      </button>
+    </div>
+
+    <!-- FULL-BLEED CINEMATIC CELESTIAL SVG STAGE -->
+    <svg id="scene-svg" viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid meet" role="img" aria-label="星河圣诞夜交互动画">
+      <defs>
+        <!-- Cosmic Midnight Sky -->
+        <linearGradient id="cosmicSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#02050f" />
+          <stop offset="38%" stop-color="#061229" />
+          <stop offset="72%" stop-color="#0b1f42" />
+          <stop offset="100%" stop-color="#112b54" />
+        </linearGradient>
+
+        <!-- Volumetric Aurora Curtains -->
+        <linearGradient id="auroraCyan" x1="0" y1="0" x2="1" y2="0.15">
+          <stop offset="0%" stop-color="#1cb5b8" stop-opacity="0" />
+          <stop offset="22%" stop-color="#3ee4d6" stop-opacity="0.52" />
+          <stop offset="50%" stop-color="#7f6bff" stop-opacity="0.34" />
+          <stop offset="76%" stop-color="#f5ca74" stop-opacity="0.28" />
+          <stop offset="100%" stop-color="#3ee4d6" stop-opacity="0" />
+        </linearGradient>
+
+        <linearGradient id="auroraViolet" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#7f6bff" stop-opacity="0" />
+          <stop offset="32%" stop-color="#3ee4d6" stop-opacity="0.36" />
+          <stop offset="64%" stop-color="#9e6bff" stop-opacity="0.38" />
+          <stop offset="100%" stop-color="#f5ca74" stop-opacity="0" />
+        </linearGradient>
+
+        <!-- Supermoon Radiance -->
+        <radialGradient id="supermoonHalo" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff8e1" stop-opacity="0.72" />
+          <stop offset="26%" stop-color="#f5ca74" stop-opacity="0.26" />
+          <stop offset="60%" stop-color="#3ee4d6" stop-opacity="0.08" />
+          <stop offset="100%" stop-color="#3ee4d6" stop-opacity="0" />
+        </radialGradient>
+
+        <linearGradient id="moonDisc" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="52%" stop-color="#ffedc0" />
+          <stop offset="100%" stop-color="#e3ad50" />
+        </linearGradient>
+
+        <!-- Alpine Crystal Mountains -->
+        <linearGradient id="mtBack" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#173461" />
+          <stop offset="100%" stop-color="#071226" />
+        </linearGradient>
+        <linearGradient id="mtMid" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#10284c" />
+          <stop offset="100%" stop-color="#050d1e" />
+        </linearGradient>
+
+        <!-- Glassy Frozen Aurora Mirror Lake -->
+        <linearGradient id="frozenLake" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0e2547" />
+          <stop offset="28%" stop-color="#091a36" />
+          <stop offset="68%" stop-color="#050e20" />
+          <stop offset="100%" stop-color="#020612" />
+        </linearGradient>
+
+        <linearGradient id="iceEdgeGlow" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#3ee4d6" stop-opacity="0.1" />
+          <stop offset="35%" stop-color="#8cf7ee" stop-opacity="0.55" />
+          <stop offset="50%" stop-color="#fff0c2" stop-opacity="0.88" />
+          <stop offset="65%" stop-color="#8cf7ee" stop-opacity="0.55" />
+          <stop offset="100%" stop-color="#3ee4d6" stop-opacity="0.1" />
+        </linearGradient>
+
+        <!-- Luminous Crystal Tree Gradients -->
+        <linearGradient id="crystalPineA" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#1a6b60" stop-opacity="0.92" />
+          <stop offset="55%" stop-color="#0c3a3c" stop-opacity="0.95" />
+          <stop offset="100%" stop-color="#061d28" stop-opacity="0.98" />
+        </linearGradient>
+        <linearGradient id="crystalPineHighlight" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#4de8d6" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#0b2e35" stop-opacity="0.05" />
+        </linearGradient>
+
+        <!-- Liquid Gold & Neon Champagne Gradients -->
+        <linearGradient id="liquidGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#fff9e2" />
+          <stop offset="42%" stop-color="#f6cc74" />
+          <stop offset="100%" stop-color="#ba7c24" />
+        </linearGradient>
+
+        <linearGradient id="spiralGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#fff8da" />
+          <stop offset="35%" stop-color="#f6ca6e" />
+          <stop offset="70%" stop-color="#6ef2e6" />
+          <stop offset="100%" stop-color="#fff5ce" />
+        </linearGradient>
+
+        <!-- Starlight Stag Ethereal Gradient -->
+        <linearGradient id="stagGlowGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#fff5d1" />
+          <stop offset="45%" stop-color="#5ff2e5" />
+          <stop offset="100%" stop-color="#8472ff" />
+        </linearGradient>
+
+        <linearGradient id="stagFillGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#52e8dc" stop-opacity="0.32" />
+          <stop offset="55%" stop-color="#1d5f7a" stop-opacity="0.28" />
+          <stop offset="100%" stop-color="#f5ca74" stop-opacity="0.16" />
+        </linearGradient>
+
+        <!-- Obsidian Velvet & Gold Luxury Gift Box -->
+        <linearGradient id="luxBoxBody" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#7c162b" />
+          <stop offset="45%" stop-color="#3f0a19" />
+          <stop offset="100%" stop-color="#18050d" />
+        </linearGradient>
+        <linearGradient id="luxBoxLid" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#9e1c36" />
+          <stop offset="100%" stop-color="#4e0c1e" />
+        </linearGradient>
+        <linearGradient id="crystalCyanBox" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#185a68" />
+          <stop offset="100%" stop-color="#092130" />
+        </linearGradient>
+        <linearGradient id="obsidianGoldBox" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#3b2c1a" />
+          <stop offset="100%" stop-color="#140f0a" />
+        </linearGradient>
+
+        <!-- Supernova Beam & Auras -->
+        <linearGradient id="supernovaBeam" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0%" stop-color="#fff6d6" stop-opacity="0.95" />
+          <stop offset="35%" stop-color="#f5ca74" stop-opacity="0.52" />
+          <stop offset="72%" stop-color="#3ee4d6" stop-opacity="0.18" />
+          <stop offset="100%" stop-color="#3ee4d6" stop-opacity="0" />
+        </linearGradient>
+
+        <radialGradient id="starBurstHalo" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+          <stop offset="28%" stop-color="#ffe7a3" stop-opacity="0.55" />
+          <stop offset="65%" stop-color="#3ee4d6" stop-opacity="0.16" />
+          <stop offset="100%" stop-color="#3ee4d6" stop-opacity="0" />
+        </radialGradient>
+
+        <radialGradient id="giftEnergyAura" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffeaad" stop-opacity="0.72" />
+          <stop offset="45%" stop-color="#f5ca74" stop-opacity="0.28" />
+          <stop offset="78%" stop-color="#e0314b" stop-opacity="0.12" />
+          <stop offset="100%" stop-color="#e0314b" stop-opacity="0" />
+        </radialGradient>
+
+        <radialGradient id="lakeReflectionGlow" cx="50%" cy="0%" r="75%">
+          <stop offset="0%" stop-color="#f5ca74" stop-opacity="0.34" />
+          <stop offset="45%" stop-color="#3ee4d6" stop-opacity="0.14" />
+          <stop offset="100%" stop-color="#050e20" stop-opacity="0" />
+        </radialGradient>
+
+        <!-- Crisp Filters -->
+        <filter id="auroraBlur" x="-25%" y="-45%" width="150%" height="190%">
+          <feGaussianBlur stdDeviation="20" />
+        </filter>
+        <filter id="neonGlow" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="4.5" result="b1" />
+          <feMerge>
+            <feMergeNode in="b1" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+        <filter id="heavyGlow" x="-80%" y="-80%" width="260%" height="260%">
+          <feGaussianBlur stdDeviation="9" result="b2" />
+          <feMerge>
+            <feMergeNode in="b2" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+        <filter id="lakeBlur" x="-15%" y="-15%" width="130%" height="130%">
+          <feGaussianBlur stdDeviation="3.2" />
+        </filter>
+      </defs>
+
+      <!-- LAYER 1: Cosmic Sky Backdrop -->
+      <rect id="sky-clickable" x="-700" y="-750" width="2800" height="2000" fill="url(#cosmicSky)" class="interactive" />
+
+      <!-- LAYER 2: Parallax Sky (Aurora + Stars + Supermoon) -->
+      <g id="parallax-sky">
+        <!-- Aurora Curtains -->
+        <g filter="url(#auroraBlur)" pointer-events="none">
+          <path class="aurora-a" d="M -260 225 C 80 85, 390 285, 700 135 C 1020 -10, 1290 215, 1680 95 L 1680 250 C 1270 350, 990 140, 690 275 C 370 405, 70 220, -260 340 Z" fill="url(#auroraCyan)" />
+          <path class="aurora-b" d="M -200 100 C 190 215, 500 28, 830 158 C 1110 268, 1360 72, 1660 165 L 1660 245 C 1340 165, 1080 335, 810 232 C 490 112, 180 285, -200 185 Z" fill="url(#auroraViolet)" />
+        </g>
+
+        <!-- Procedural Starfield & Constellations -->
+        <g id="starfield-layer" pointer-events="none"></g>
+
+        <!-- Giant Luminous Supermoon (Click to Re-summon Celestial Sleigh) -->
+        <g id="moon-group" class="interactive" transform="translate(888, 146)" role="button" aria-label="点击弯月召唤星河雪橇">
+          <circle cx="0" cy="0" r="145" fill="url(#supermoonHalo)" />
+          <circle cx="0" cy="0" r="70" fill="none" stroke="rgba(245,202,116,0.22)" stroke-width="0.9" stroke-dasharray="3 6" />
+          <path d="M 14 -50 A 52 52 0 1 0 44 34 A 40 40 0 1 1 14 -50 Z" fill="url(#moonDisc)" filter="url(#neonGlow)" />
+        </g>
+      </g>
+
+      <!-- Shooting Stars & Fireworks -->
+      <g id="shooting-star-layer" pointer-events="none"></g>
+      <g id="firework-layer" pointer-events="none"></g>
+
+      <!-- LAYER 3: Parallax Distant Alpine Peaks & Pine Silhouettes -->
+      <g id="parallax-mid" pointer-events="none">
+        <!-- Far jagged crystal peaks -->
+        <path d="M -550 710 L -260 475 L -70 595 L 175 430 L 385 568 L 570 480 L 730 578 L 920 455 L 1140 572 L 1350 420 L 1600 565 L 1950 710 L 1950 960 L -550 960 Z" fill="url(#mtBack)" />
+        <!-- Sharp moonlit mountain ridge highlights -->
+        <path d="M 175 430 L 222 496 L 175 478 L 138 518 Z M 920 455 L 972 512 L 924 495 L 882 526 Z M 1350 420 L 1406 490 L 1350 468 L 1304 508 Z" fill="#8cebe2" opacity="0.16" />
+
+        <!-- Closer dark-pine ridges flanking the lake -->
+        <path d="M -550 725 L -160 605 L 140 672 L 420 622 L 700 688 L 990 618 L 1280 670 L 1620 595 L 1950 725 L 1950 960 L -550 960 Z" fill="url(#mtMid)" />
+
+        <!-- Sleek Atmospheric Pine Silhouettes (Left & Right Flanks) -->
+        <g fill="#061628" opacity="0.92">
+          <polygon points="85,710 120,575 155,710" />
+          <polygon points="140,715 184,545 228,715" />
+          <polygon points="212,715 246,600 280,715" />
+          <polygon points="310,716 338,620 366,716" />
+          <polygon points="1032,716 1062,616 1092,716" />
+          <polygon points="1120,715 1158,582 1196,715" />
+          <polygon points="1192,715 1242,542 1292,715" />
+          <polygon points="1276,712 1312,592 1348,712" />
+        </g>
+      </g>
+
+      <!-- LAYER 4: BLAZING CELESTIAL SANTA SLEIGH & LEAPING STAG TEAM -->
+      <g id="sleigh-trail-layer" pointer-events="none"></g>
+
+      <g id="santa-sleigh-group" transform="translate(-380, 200)" opacity="0" pointer-events="none">
+        <!-- Luminous Gold Reins -->
+        <path d="M 48 -8 Q 108 10, 174 -12 Q 232 4, 294 -16" fill="none" stroke="#fff0b8" stroke-width="1.6" filter="url(#neonGlow)" />
+        <path d="M 48 -3 Q 112 16, 178 -6 Q 238 10, 298 -10" fill="none" stroke="#3ee4d6" stroke-width="1.1" opacity="0.72" />
+
+        <!-- Sleek Rim-Lit Sleigh & Santa Silhouette -->
+        <g filter="url(#neonGlow)">
+          <!-- Ornate swept gold runners -->
+          <path d="M -62 26 L 50 26 C 68 26, 78 14, 72 2 C 69 -3, 62 -1, 64 5 C 66 13, 58 18, 48 18 L -56 18 C -66 18, -70 12, -67 7" fill="none" stroke="url(#liquidGold)" stroke-width="3.6" stroke-linecap="round" />
+          <!-- Sleigh sculpted chassis -->
+          <path d="M -54 -14 C -50 10, -32 16, 4 16 L 44 16 C 58 16, 62 -2, 48 -14 C 38 -3, 24 -5, 10 -3 L -22 -3 C -36 -3, -44 -18, -54 -14 Z" fill="#5e0d20" stroke="#f5ca74" stroke-width="1.8" />
+          <path d="M -42 4 Q 2 13, 46 2" fill="none" stroke="#fff3c9" stroke-width="1.6" />
+          <!-- Overflowing Glowing Gift Sack -->
+          <path d="M -40 -4 C -46 -22, -26 -34, -12 -24 C -6 -18, -8 -4, -14 -3 Z" fill="#2c0b18" stroke="#f5ca74" stroke-width="1.4" />
+          <!-- Santa Heroic Silhouette with Gold Rim Light -->
+          <g transform="translate(14, -14)">
+            <path d="M -14 13 C -14 -5, -4 -14, 6 -14 C 16 -14, 20 -3, 18 13 Z" fill="#8f142c" stroke="#ffe5a3" stroke-width="1.4" />
+            <!-- Raised arm holding glowing lantern/reins -->
+            <path d="M 8 -7 Q 22 -18, 30 -24" fill="none" stroke="#ffe5a3" stroke-width="4.5" stroke-linecap="round" />
+            <circle cx="32" cy="-26" r="5" fill="#fff6d6" />
+            <!-- Head, flowing beard & windswept hat -->
+            <circle cx="4" cy="-22" r="8" fill="#ffe3cb" />
+            <path d="M -3 -20 C -8 -8, 12 -8, 12 -20 Z" fill="#ffffff" opacity="0.95" />
+            <path d="M -6 -26 C -2 -39, 13 -37, 15 -26 Z" fill="#b81b38" stroke="#ffe5a3" stroke-width="1.2" />
+            <path d="M -6 -27 C -18 -27, -26 -22, -28 -18" fill="none" stroke="#d92b48" stroke-width="4.5" stroke-linecap="round" />
+            <circle cx="-29" cy="-17" r="3.8" fill="#fff7dd" />
+          </g>
+        </g>
+
+        <!-- 3 Leaping Starlight Stags Pulling the Sleigh -->
+        <g transform="translate(148, -10)" filter="url(#neonGlow)">
+          <path class="sleigh-leg-b" d="M -14 6 L -28 22" stroke="#ffe7a8" stroke-width="2.4" stroke-linecap="round" />
+          <path class="sleigh-leg-f" d="M 14 5 L 30 16" stroke="#fff4cc" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M -22 2 Q 0 -10, 22 -4 L 30 -20 L 38 -18 L 24 4 Q 2 11, -22 2 Z" fill="#1b3a5c" stroke="#f5ca74" stroke-width="1.6" />
+          <path d="M 30 -21 L 26 -35 M 28 -29 L 21 -31 M 32 -21 L 36 -33" stroke="#fff2c4" stroke-width="1.6" stroke-linecap="round" />
+        </g>
+
+        <g transform="translate(218, -14)" filter="url(#neonGlow)">
+          <path class="sleigh-leg-f" d="M -14 6 L -28 22" stroke="#ffe7a8" stroke-width="2.4" stroke-linecap="round" />
+          <path class="sleigh-leg-b" d="M 14 5 L 30 16" stroke="#fff4cc" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M -22 2 Q 0 -10, 22 -4 L 30 -20 L 38 -18 L 24 4 Q 2 11, -22 2 Z" fill="#1e4569" stroke="#5ef2e6" stroke-width="1.6" />
+          <path d="M 30 -21 L 26 -35 M 28 -29 L 21 -31 M 32 -21 L 36 -33" stroke="#fff2c4" stroke-width="1.6" stroke-linecap="round" />
+        </g>
+
+        <!-- Lead Celestial Rudolph Stag -->
+        <g transform="translate(290, -18)" filter="url(#neonGlow)">
+          <path class="sleigh-leg-b" d="M -15 6 L -30 23" stroke="#ffe7a8" stroke-width="2.6" stroke-linecap="round" />
+          <path class="sleigh-leg-f" d="M 15 5 L 32 16" stroke="#fff4cc" stroke-width="2.6" stroke-linecap="round" />
+          <path d="M -24 2 Q 0 -11, 24 -4 L 32 -22 L 42 -19 L 26 5 Q 2 12, -24 2 Z" fill="#234e75" stroke="#fff0bd" stroke-width="1.8" />
+          <path d="M 32 -22 L 27 -38 M 29 -31 L 21 -33 M 34 -22 L 39 -36 M 37 -30 L 43 -32" stroke="#fff6d6" stroke-width="1.8" stroke-linecap="round" />
+          <!-- Blazing Crimson-Gold Beacon Nose -->
+          <circle cx="44" cy="-19" r="14" fill="#ff3b5c" opacity="0.38" />
+          <circle cx="44" cy="-19" r="4" fill="#ff6680" />
+        </g>
+      </g>
+
+      <!-- Descending Luminous Starlight Meteor Gift Orb (Act 1) -->
+      <g id="falling-star-gift" transform="translate(700, -120)" opacity="0" pointer-events="none">
+        <circle cx="0" cy="0" r="46" fill="url(#starBurstHalo)" />
+        <polygon points="0,-24 6,-6 24,0 6,6 0,24 -6,6 -24,0 -6,-6" fill="#fff8de" filter="url(#neonGlow)" />
+        <circle cx="0" cy="0" r="14" fill="none" stroke="#3ee4d6" stroke-width="1.5" stroke-dasharray="4 4" />
+      </g>
+
+      <!-- LAYER 5: GLASSY FROZEN AURORA LAKE + REAL-TIME MIRROR REFLECTION -->
+      <g id="lake-layer" pointer-events="none">
+        <!-- Frozen Ice Surface -->
+        <rect x="-700" y="712" width="2800" height="520" fill="url(#frozenLake)" />
+        <!-- Horizon Ice Rim Glow -->
+        <line x1="-600" y1="712" x2="2000" y2="712" stroke="url(#iceEdgeGlow)" stroke-width="2.2" />
+
+        <!-- Mirrored Glow on Ice beneath Tree & Gifts -->
+        <ellipse cx="700" cy="726" rx="340" ry="96" fill="url(#lakeReflectionGlow)" />
+        <ellipse id="tree-ice-reflection" cx="700" cy="798" rx="140" ry="72" fill="url(#lakeReflectionGlow)" opacity="0.28" />
+
+        <!-- Subtle Inverted Silhouette Reflection of Tree & Stag on Frozen Ice -->
+        <g transform="translate(0, 1446) scale(1, -0.42)" opacity="0.26" filter="url(#lakeBlur)">
+          <polygon points="700,224 548,712 852,712" fill="#1d746d" />
+          <path d="M 700 250 C 755 315, 625 365, 765 445 C 835 495, 575 555, 810 635 C 865 668, 560 702, 700 712" fill="none" stroke="#f5ca74" stroke-width="8" />
+          <ellipse cx="508" cy="670" rx="44" ry="38" fill="#3ee4d6" opacity="0.5" />
+        </g>
+
+        <!-- Horizontal Shimmering Water/Ice Ripples -->
+        <g stroke-linecap="round">
+          <line class="lake-ripple" style="--dur:4.2s;--delay:0s" x1="560" y1="744" x2="840" y2="744" stroke="#f5ca74" stroke-width="1.4" opacity="0.45" />
+          <line class="lake-ripple" style="--dur:5.1s;--delay:0.8s" x1="480" y1="772" x2="620" y2="772" stroke="#3ee4d6" stroke-width="1.2" opacity="0.4" />
+          <line class="lake-ripple" style="--dur:4.8s;--delay:1.4s" x1="780" y1="782" x2="940" y2="782" stroke="#3ee4d6" stroke-width="1.2" opacity="0.38" />
+          <line class="lake-ripple" style="--dur:5.6s;--delay:0.4s" x1="600" y1="818" x2="800" y2="818" stroke="#f5ca74" stroke-width="1.5" opacity="0.4" />
+          <line class="lake-ripple" style="--dur:6.2s;--delay:2.0s" x1="420" y1="848" x2="980" y2="848" stroke="#6ee9df" stroke-width="1" opacity="0.25" />
+        </g>
+
+        <!-- Glowing Frozen Pedestal Ring under the Tree & Gifts -->
+        <ellipse cx="700" cy="728" rx="225" ry="28" fill="#071730" stroke="url(#iceEdgeGlow)" stroke-width="1.4" opacity="0.88" />
+        <ellipse cx="700" cy="728" rx="188" ry="20" fill="none" stroke="rgba(245,202,116,0.28)" stroke-width="1" stroke-dasharray="6 8" />
+      </g>
+
+      <!-- LAYER 6: PARALLAX FOREGROUND HERO STAGE -->
+      <g id="parallax-hero">
+
+        <!-- GRAND LUMINOUS CRYSTAL-PINE CHRISTMAS TREE (x = 700) -->
+        <g id="christmas-tree-group">
+          <!-- Back aura behind tree (ignites when lit) -->
+          <ellipse id="tree-back-aura" cx="700" cy="495" rx="210" ry="250" fill="url(#starBurstHalo)" opacity="0.08" style="transition: opacity 1.2s ease;" />
+
+          <!-- Sleek Faceted Crystal-Pine Architecture (5 Sculpted Geometric Tiers) -->
+          <g stroke="rgba(94, 240, 224, 0.28)" stroke-width="1.1">
+            <!-- Base Tier 5 -->
+            <polygon points="700,490 546,718 700,694" fill="url(#crystalPineA)" />
+            <polygon points="700,490 854,718 700,694" fill="#07222c" />
+            <polygon points="700,490 612,708 700,694" fill="url(#crystalPineHighlight)" />
+            <!-- Tier 4 -->
+            <polygon points="700,418 574,622 700,602" fill="url(#crystalPineA)" />
+            <polygon points="700,418 826,622 700,602" fill="#082832" />
+            <polygon points="700,418 632,614 700,602" fill="url(#crystalPineHighlight)" />
+            <!-- Tier 3 -->
+            <polygon points="700,352 602,526 700,510" fill="url(#crystalPineA)" />
+            <polygon points="700,352 798,526 700,510" fill="#092f39" />
+            <polygon points="700,352 648,518 700,510" fill="url(#crystalPineHighlight)" />
+            <!-- Tier 2 -->
+            <polygon points="700,294 628,438 700,425" fill="url(#crystalPineA)" />
+            <polygon points="700,294 772,438 700,425" fill="#0c3943" />
+            <!-- Tier 1 Crown -->
+            <polygon points="700,236 654,352 700,342" fill="url(#crystalPineA)" />
+            <polygon points="700,236 746,352 700,342" fill="#10444d" />
+          </g>
+
+          <!-- Delicate Gold Geometric Lattice Lines on Tree -->
+          <g fill="none" stroke="rgba(245, 202, 116, 0.24)" stroke-width="0.9">
+            <line x1="700" y1="236" x2="700" y2="700" />
+            <line x1="654" y1="352" x2="746" y2="352" />
+            <line x1="628" y1="438" x2="772" y2="438" />
+            <line x1="602" y1="526" x2="798" y2="526" />
+            <line x1="574" y1="622" x2="826" y2="622" />
+          </g>
+
+          <!-- LASER-DRAWN 3D SPIRAL LIGHT RIBBON (Draws dynamically from Top to Base!) -->
+          <g fill="none" stroke-linecap="round">
+            <!-- Outer luminous bloom -->
+            <path id="spiral-ribbon-glow" class="spiral-ribbon-glow"
+              d="M 700 248 C 742 270, 646 312, 658 340 C 674 374, 782 372, 764 416 C 744 464, 594 462, 608 508 C 624 560, 826 550, 814 602 C 800 658, 548 648, 568 696 C 594 732, 770 726, 846 706"
+              stroke="url(#spiralGold)" stroke-width="11" filter="url(#heavyGlow)" />
+            <!-- Crisp liquid-gold filament -->
+            <path id="spiral-ribbon-core" class="spiral-ribbon"
+              d="M 700 248 C 742 270, 646 312, 658 340 C 674 374, 782 372, 764 416 C 744 464, 594 462, 608 508 C 624 560, 826 550, 814 602 C 800 658, 548 648, 568 696 C 594 732, 770 726, 846 706"
+              stroke="#fff7dc" stroke-width="3.2" filter="url(#neonGlow)" />
+            <!-- Secondary fine cyan-gold counter-spiral -->
+            <path id="spiral-ribbon-sub" class="spiral-ribbon"
+              d="M 700 264 C 660 290, 750 326, 738 358 C 724 394, 620 404, 636 446 C 654 494, 792 496, 776 544 C 758 598, 578 594, 598 646 C 618 694, 786 688, 826 668"
+              stroke="#5ef2e6" stroke-width="1.8" opacity="0.75" />
+          </g>
+
+          <!-- Procedural Crystal Starlight Nodes Layer -->
+          <g id="tree-nodes-layer" pointer-events="none"></g>
+
+          <!-- RADIANT BETHLEHEM STARBURST TOPPER (Interactive!) -->
+          <g transform="translate(700, 218)">
+            <g id="tree-star-group" class="interactive" role="button" aria-label="点击点亮星河圣诞树">
+              <circle cx="0" cy="0" r="52" fill="transparent" />
+              <!-- Subtle celestial astrolabe ring -->
+              <g class="star-ring" opacity="0.65">
+                <circle cx="0" cy="0" r="34" fill="none" stroke="#f5ca74" stroke-width="0.9" stroke-dasharray="4 6" />
+                <circle cx="0" cy="-34" r="2.2" fill="#fff4cc" />
+                <circle cx="34" cy="0" r="1.8" fill="#5ef2e6" />
+                <circle cx="0" cy="34" r="2.2" fill="#fff4cc" />
+                <circle cx="-34" cy="0" r="1.8" fill="#5ef2e6" />
+              </g>
+              <g class="star-core">
+                <circle id="star-halo" cx="0" cy="0" r="48" fill="url(#starBurstHalo)" opacity="0.72" />
+                <!-- Long razor-sharp primary 4-point flare -->
+                <polygon points="0,-44 5,-6 42,0 5,6 0,44 -5,6 -42,0 -5,-6" fill="url(#liquidGold)" />
+                <!-- Diagonal secondary 4-point rays -->
+                <polygon points="0,-24 4,-4 24,0 4,4 0,24 -4,4 -24,0 -4,-4" fill="#fff7dc" transform="rotate(45)" />
+                <circle cx="0" cy="0" r="6" fill="#ffffff" />
+              </g>
+            </g>
+          </g>
+        </g>
+
+        <!-- MAJESTIC ETHEREAL STARLIGHT STAG (星光灵鹿 · Left of Tree, Interactive) -->
+        <g transform="translate(502, 686)">
+          <g id="deer-companion" class="interactive" role="button" aria-label="点击星光灵鹿互动">
+            <circle cx="0" cy="-24" r="64" fill="transparent" />
+            <g id="stag-visual">
+              <!-- Ground energy halo under hooves -->
+              <ellipse cx="0" cy="48" rx="44" ry="9" fill="url(#starBurstHalo)" opacity="0.45" />
+              <!-- Sleek Geometric Translucent Stag Silhouette + Luminous Constellation Wireframe -->
+              <!-- Hind & Front Graceful Legs -->
+              <g stroke="url(#stagGlowGrad)" stroke-width="2.1" stroke-linecap="round" fill="none">
+                <path d="M -22 10 L -28 30 L -32 48" />
+                <path d="M -12 12 L -14 31 L -10 48" opacity="0.78" />
+                <path d="M 14 10 L 18 30 L 22 48" />
+                <path d="M 22 8 L 28 28 L 36 46" opacity="0.82" />
+              </g>
+              <!-- Faceted Crystal Body -->
+              <path d="M -30 4 C -34 -8, -18 -16, 0 -14 L 16 -18 L 24 -48 L 34 -46 L 44 -41 L 34 -34 L 28 -12 C 30 2, 22 12, 10 14 L -16 14 C -26 14, -30 10, -30 4 Z"
+                fill="url(#stagFillGrad)" stroke="url(#stagGlowGrad)" stroke-width="1.9" stroke-linejoin="round" />
+              <!-- Internal Low-Poly Constellation Lines -->
+              <g stroke="#fff2c4" stroke-width="0.9" opacity="0.58" fill="none">
+                <line x1="-26" y1="4" x2="0" y2="-14" />
+                <line x1="0" y1="-14" x2="10" y2="14" />
+                <line x1="16" y1="-18" x2="10" y2="14" />
+                <line x1="16" y1="-18" x2="28" y2="-12" />
+                <line x1="-16" y1="14" x2="0" y2="-14" />
+                <line x1="24" y1="-48" x2="28" y2="-12" />
+              </g>
+              <!-- Glowing Constellation Joint Stars -->
+              <g fill="#fff8de">
+                <circle cx="0" cy="-14" r="2.2" />
+                <circle cx="16" cy="-18" r="2.4" />
+                <circle cx="-26" cy="4" r="1.9" />
+                <circle cx="10" cy="14" r="2.1" />
+                <circle cx="28" cy="-12" r="2.1" />
+                <circle cx="33" cy="-42" r="2.2" fill="#5ef2e6" />
+              </g>
+              <!-- Crown of Radiant Golden Filigree Antlers -->
+              <g stroke="url(#liquidGold)" stroke-width="2.2" stroke-linecap="round" fill="none" filter="url(#neonGlow)">
+                <path d="M 24 -49 C 16 -66, 6 -78, -4 -86 M 14 -68 L 4 -67 M 10 -74 L 14 -86" />
+                <path d="M 31 -49 C 38 -68, 50 -80, 62 -86 M 41 -68 L 53 -66 M 46 -75 L 44 -88" />
+              </g>
+              <!-- Floating Starlight Motes in Antlers -->
+              <circle cx="26" cy="-76" r="2.6" fill="#fff7d6" filter="url(#neonGlow)" />
+              <circle cx="-4" cy="-86" r="2.4" fill="#5ef2e6" />
+              <circle cx="62" cy="-86" r="2.4" fill="#ffe7a3" />
+              <circle cx="14" cy="-86" r="2" fill="#ffe7a3" />
+              <circle cx="44" cy="-88" r="2" fill="#5ef2e6" />
+            </g>
+          </g>
+        </g>
+
+        <!-- CELESTIAL FLOATING LANTERN CRYSTAL (Right Flank Accent, Interactive) -->
+        <g transform="translate(894, 672)">
+          <g id="crystal-obelisk" class="interactive" role="button" aria-label="点击星愿水晶灯">
+            <circle cx="0" cy="0" r="46" fill="transparent" />
+            <circle cx="0" cy="-4" r="48" fill="url(#starBurstHalo)" opacity="0.42" />
+            <!-- Floating Golden Astrolabe Crystal -->
+            <g filter="url(#neonGlow)">
+              <polygon points="0,-34 16,-4 0,26 -16,-4" fill="rgba(62,228,214,0.22)" stroke="url(#liquidGold)" stroke-width="1.6" />
+              <polygon points="0,-24 9,-4 0,16 -9,-4" fill="rgba(255,240,194,0.35)" />
+              <line x1="0" y1="-34" x2="0" y2="26" stroke="#fff7dc" stroke-width="1" opacity="0.8" />
+              <ellipse cx="0" cy="-4" rx="28" ry="8" fill="none" stroke="#f5ca74" stroke-width="1.1" transform="rotate(-18 0 -4)" opacity="0.85" />
+            </g>
+            <!-- Reflected sparkle on ice -->
+            <ellipse cx="0" cy="52" rx="22" ry="5" fill="#5ef2e6" opacity="0.28" />
+          </g>
+        </g>
+
+        <!-- SIDE BONUS GIFT CUBES (Left: Star-Snow Cyan Cube, Right: Firework Obsidian-Gold Cube) -->
+        <g transform="translate(580, 756)">
+          <g id="mini-box-left" class="side-gift interactive" role="button" aria-label="打开星雪蓝金彩蛋礼盒">
+            <ellipse cx="0" cy="24" rx="34" ry="8" fill="#3ee4d6" opacity="0.22" />
+            <rect x="-25" y="-12" width="50" height="36" rx="5" fill="url(#crystalCyanBox)" stroke="#5ef2e6" stroke-width="1.2" />
+            <rect x="-4.5" y="-12" width="9" height="36" fill="url(#liquidGold)" />
+            <g class="side-gift-lid">
+              <rect x="-28" y="-20" width="56" height="11" rx="4" fill="#1e6d7d" stroke="#f5ca74" stroke-width="1.1" />
+              <rect x="-4.5" y="-20" width="9" height="11" fill="url(#liquidGold)" />
+              <path d="M 0 -20 C -14 -33, -22 -22, -4 -20 Z M 0 -20 C 14 -33, 22 -22, 4 -20 Z" fill="url(#liquidGold)" />
+            </g>
+          </g>
+        </g>
+
+        <g transform="translate(820, 756)">
+          <g id="mini-box-right" class="side-gift interactive" role="button" aria-label="打开烟花黑金彩蛋礼盒">
+            <ellipse cx="0" cy="24" rx="34" ry="8" fill="#f5ca74" opacity="0.24" />
+            <rect x="-25" y="-12" width="50" height="36" rx="5" fill="url(#obsidianGoldBox)" stroke="#f5ca74" stroke-width="1.2" />
+            <rect x="-4.5" y="-12" width="9" height="36" fill="url(#liquidGold)" />
+            <g class="side-gift-lid">
+              <rect x="-28" y="-20" width="56" height="11" rx="4" fill="#4f3920" stroke="#ffe5a3" stroke-width="1.1" />
+              <rect x="-4.5" y="-20" width="9" height="11" fill="url(#liquidGold)" />
+              <path d="M 0 -20 C -14 -33, -22 -22, -4 -20 Z M 0 -20 C 14 -33, 22 -22, 4 -20 Z" fill="url(#liquidGold)" />
+            </g>
+          </g>
+        </g>
+
+        <!-- LUXURY OBSIDIAN-CRIMSON & BRUSHED-GOLD HERO GIFT BOX (x = 700) -->
+        <g transform="translate(700, 742)">
+          <g id="hero-gift" class="interactive" role="button" aria-label="打开专属圣诞主礼盒">
+            <circle cx="0" cy="-6" r="82" fill="transparent" />
+            <!-- Radiant Aura -->
+            <circle id="hero-gift-aura" cx="0" cy="-4" r="96" fill="url(#giftEnergyAura)" />
+            <!-- Supernova Beam on Open -->
+            <polygon id="hero-open-beam" points="-50,-22 50,-22 145,-280 -145,-280" fill="url(#supernovaBeam)" pointer-events="none" />
+
+            <!-- Box Base Reflection on Frozen Ice -->
+            <ellipse cx="0" cy="54" rx="68" ry="12" fill="#f5ca74" opacity="0.24" />
+
+            <!-- Obsidian-Crimson Velvet Box Body -->
+            <rect x="-54" y="-24" width="108" height="74" rx="8" fill="url(#luxBoxBody)" stroke="url(#liquidGold)" stroke-width="1.8" />
+            <!-- Subtle Diagonal Metallic Sheen -->
+            <polygon points="-50,-22 -18,-22 -46,48 -50,48" fill="#ffffff" opacity="0.07" />
+            <!-- Luminous Gold Satin Ribbons -->
+            <rect x="-9" y="-24" width="18" height="74" fill="url(#liquidGold)" />
+            <rect x="-54" y="6" width="108" height="12" fill="url(#liquidGold)" opacity="0.92" />
+            <!-- Engraved Black-Gold Name Tag -->
+            <g transform="translate(27, 22) rotate(-8)">
+              <rect x="-18" y="-9" width="36" height="19" rx="4" fill="#091124" stroke="#f5ca74" stroke-width="1.2" />
+              <text x="0" y="4" text-anchor="middle" font-size="9" font-family="serif" fill="#ffe7a8" letter-spacing="1">小小余</text>
+            </g>
+
+            <!-- Lid + Sculpted Gold Silk Bow -->
+            <g id="hero-gift-lid">
+              <rect x="-60" y="-42" width="120" height="22" rx="6" fill="url(#luxBoxLid)" stroke="url(#liquidGold)" stroke-width="1.8" />
+              <rect x="-10" y="-42" width="20" height="22" fill="url(#liquidGold)" />
+              <g transform="translate(0, -42)">
+                <g id="hero-ribbon-bow">
+                  <circle id="bow-progress-ring" cx="0" cy="-10" r="36" fill="none" stroke="#5ef2e6" stroke-width="3" stroke-dasharray="226" stroke-dashoffset="226" stroke-linecap="round" transform="rotate(-90 0 -10)" />
+                  <path d="M 0 0 C -20 -30, -48 -22, -40 -4 C -34 6, -12 4, 0 0 Z" fill="url(#liquidGold)" stroke="#fff7dc" stroke-width="1" />
+                  <path d="M 0 0 C 20 -30, 48 -22, 40 -4 C 34 6, 12 4, 0 0 Z" fill="url(#liquidGold)" stroke="#fff7dc" stroke-width="1" />
+                  <path d="M -4 2 Q -22 14, -27 28 L -17 21 L -12 30 Q -6 14, 0 4 Z" fill="#d99a3a" />
+                  <path d="M 4 2 Q 22 14, 27 28 L 17 21 L 12 30 Q 6 14, 0 4 Z" fill="#d99a3a" />
+                  <ellipse cx="0" cy="-2" rx="9" ry="7" fill="#fff4cc" stroke="#b87b22" stroke-width="1.2" />
+                </g>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+
+      <!-- LAYER 7: Particles, Cursor Stardust, Stag Speech & Parallax Snow -->
+      <g id="burst-particle-layer" pointer-events="none"></g>
+      <g id="cursor-dust-layer" pointer-events="none"></g>
+      <g id="deer-speech-layer" pointer-events="none"></g>
+      <g id="snowfall-layer" pointer-events="none"></g>
+    </svg>
+
+    <!-- Bottom Luminous Story Guide -->
+    <div class="story-prompt" id="story-prompt" role="status" aria-live="polite">
+      <span class="prompt-dot"></span><span id="story-prompt-text">星河驯鹿雪橇正划破极光而来…</span>
+    </div>
+
+    <!-- Floating Toast -->
+    <div class="egg-toast" id="egg-toast" role="status" aria-live="polite">
+      <div class="egg-toast-title" id="egg-toast-title"></div>
+      <div class="egg-toast-msg" id="egg-toast-msg"></div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       ACT 3: BLACK-GOLD LUXURY KEEPSAKE OVERLAY
+       ============================================================ -->
+  <div class="keepsake-backdrop" id="keepsake-modal" role="dialog" aria-modal="true" aria-labelledby="keepsake-heading">
+    <div class="keepsake-shell">
+      <div class="keepsake-top">
+        <h2 class="keepsake-heading" id="keepsake-heading">星河礼匣 · 三重专属惊喜</h2>
+        <button type="button" class="close-keepsake-btn" id="close-keepsake-btn">回到星夜</button>
+      </div>
+
+      <div class="keepsake-tabs" role="tablist">
+        <button type="button" class="ks-tab active" role="tab" aria-selected="true" data-tab="letter">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+          <span>烫金密信</span>
+        </button>
+        <button type="button" class="ks-tab" role="tab" aria-selected="false" data-tab="globe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="10" r="7" />
+            <path d="M7 17h10l1.5 3.5h-13L7 17Z" />
+            <path d="M12 6.5v3M10.5 8h3" />
+          </svg>
+          <span>星环水晶球</span>
+        </button>
+        <button type="button" class="ks-tab" role="tab" aria-selected="false" data-tab="vouchers">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="2" />
+            <line x1="2" y1="10" x2="22" y2="10" />
+          </svg>
+          <span>黑金特权卡</span>
+        </button>
+      </div>
+
+      <div class="keepsake-body">
+        <!-- PANEL 1: BLACK-GOLD FOIL LOVE LETTER -->
+        <section class="ks-panel active" id="panel-letter">
+          <div class="envelope-stage" id="envelope-stage">
+            <div class="sealed-envelope" id="sealed-envelope" role="button" tabindex="0" aria-label="点击金色星芒火漆印启封密信">
+              <svg class="envelope-svg-bg" viewBox="0 0 400 262" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="envFlap" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#1c2f59" />
+                    <stop offset="100%" stop-color="#0d1832" />
+                  </linearGradient>
+                </defs>
+                <polygon points="0,0 200,148 400,0" fill="url(#envFlap)" stroke="rgba(245,202,116,0.55)" stroke-width="1.2" />
+                <line x1="0" y1="262" x2="156" y2="124" stroke="rgba(245,202,116,0.22)" stroke-width="1" />
+                <line x1="400" y1="262" x2="244" y2="124" stroke="rgba(245,202,116,0.22)" stroke-width="1" />
+                <path d="M 16 16 L 44 16 M 16 16 L 16 44 M 384 16 L 356 16 M 384 16 L 384 44 M 16 246 L 44 246 M 16 246 L 16 218 M 384 246 L 356 246 M 384 246 L 384 218" stroke="#f5ca74" stroke-width="1.3" opacity="0.65" />
+              </svg>
+              <div class="envelope-to" id="envelope-to-label">TO · 小小余</div>
+              <button type="button" class="wax-seal-btn" id="wax-seal-btn" aria-label="启封星芒火漆印">
+                <svg viewBox="0 0 90 90">
+                  <defs>
+                    <radialGradient id="luxSealGrad" cx="35%" cy="30%" r="70%">
+                      <stop offset="0%" stop-color="#ffe8a6" />
+                      <stop offset="55%" stop-color="#d49535" />
+                      <stop offset="100%" stop-color="#7c4f13" />
+                    </radialGradient>
+                  </defs>
+                  <circle cx="45" cy="45" r="39" fill="none" stroke="rgba(245,202,116,0.45)" stroke-width="1.2" stroke-dasharray="3 4" />
+                  <circle cx="45" cy="45" r="33" fill="url(#luxSealGrad)" stroke="#fff4cc" stroke-width="1.4" />
+                  <circle cx="45" cy="45" r="25" fill="none" stroke="#5b3509" stroke-width="1.2" opacity="0.55" />
+                  <path d="M45 58 C45 58, 31 48, 31 39.5 C31 35, 34.5 31.5, 39 31.5 C42 31.5, 44 33.2, 45 35.2 C46 33.2, 48 31.5, 51 31.5 C55.5 31.5, 59 35, 59 39.5 C59 48, 45 58, 45 58 Z" fill="#4f101e" />
+                </svg>
+              </button>
+            </div>
+            <div class="envelope-hint">轻点鎏金星印，启封给你的平安夜密信</div>
+          </div>
+
+          <article class="letter-card" id="letter-card">
+            <div class="letter-ornament">STARLIGHT CHRISTMAS</div>
+            <h3 class="letter-salutation" id="letter-salutation"></h3>
+            <div class="letter-body" id="letter-body"></div>
+            <div class="letter-sign">
+              <div class="letter-sign-name" id="letter-sign-name"></div>
+              <div class="letter-sign-date" id="letter-sign-date"></div>
+            </div>
+            <div class="letter-actions">
+              <button type="button" class="lux-btn" id="goto-globe-btn">开启星环水晶球</button>
+            </div>
+          </article>
+        </section>
+
+        <!-- PANEL 2: CELESTIAL ARMILLARY SNOW GLOBE -->
+        <section class="ks-panel" id="panel-globe">
+          <div class="globe-wrap">
+            <div class="globe-svg-box" id="globe-svg-box" role="button" tabindex="0" aria-label="点击触发星环水晶球暴雪">
+              <svg id="snow-globe-svg" viewBox="0 0 300 318">
+                <defs>
+                  <clipPath id="globeClip">
+                    <circle cx="150" cy="134" r="98" />
+                  </clipPath>
+                  <radialGradient id="globeCosmos" cx="50%" cy="28%" r="74%">
+                    <stop offset="0%" stop-color="#193b6e" />
+                    <stop offset="60%" stop-color="#0a1834" />
+                    <stop offset="100%" stop-color="#030816" />
+                  </radialGradient>
+                  <radialGradient id="globeGlassLux" cx="30%" cy="22%" r="72%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34" />
+                    <stop offset="32%" stop-color="#5ef2e6" stop-opacity="0.06" />
+                    <stop offset="82%" stop-color="#7f6bff" stop-opacity="0.1" />
+                    <stop offset="100%" stop-color="#f5ca74" stop-opacity="0.28" />
+                  </radialGradient>
+                  <linearGradient id="obsidianPedestal" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#0b1122" />
+                    <stop offset="30%" stop-color="#1e2d4d" />
+                    <stop offset="50%" stop-color="#2c3e66" />
+                    <stop offset="75%" stop-color="#141e38" />
+                    <stop offset="100%" stop-color="#070c18" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Orbiting Golden Armillary Rings Outside Dome -->
+                <g class="armillary-ring-1" opacity="0.65">
+                  <ellipse cx="150" cy="134" rx="126" ry="38" fill="none" stroke="url(#liquidGold)" stroke-width="1.3" transform="rotate(-24 150 134)" />
+                  <circle cx="264" cy="84" r="3" fill="#fff4cc" />
+                </g>
+                <g class="armillary-ring-2" opacity="0.45">
+                  <ellipse cx="150" cy="134" rx="120" ry="34" fill="none" stroke="#5ef2e6" stroke-width="1.1" stroke-dasharray="5 5" transform="rotate(28 150 134)" />
+                </g>
+
+                <!-- Interior Clipped Celestial World -->
+                <g clip-path="url(#globeClip)">
+                  <circle cx="150" cy="134" r="98" fill="url(#globeCosmos)" />
+                  <!-- Aurora Glow Inside Dome -->
+                  <path d="M 48 100 Q 120 55, 195 96 T 255 82 L 255 122 Q 185 135, 120 96 T 48 128 Z" fill="url(#auroraCyan)" opacity="0.55" />
+                  <!-- Mini Crescent Moon -->
+                  <path d="M 206 72 A 14 14 0 1 0 216 94 A 11 11 0 1 1 206 72 Z" fill="#ffe9ad" />
+                  <!-- Mini Frozen Lake Base -->
+                  <path d="M 46 190 Q 150 174 254 190 L 254 244 L 46 244 Z" fill="#0d2346" stroke="rgba(94,242,230,0.45)" stroke-width="1.2" />
+                  <!-- Mini Luminous Spiral Tree -->
+                  <g transform="translate(154, 126)">
+                    <polygon points="0,-24 -32,62 32,62" fill="#0f4748" stroke="#5ef2e6" stroke-width="0.9" />
+                    <path d="M 0 -22 C 14 -12, -16 4, -12 16 C -8 28, 22 26, 18 42 C 14 54, -24 52, -26 60" fill="none" stroke="#ffe7a3" stroke-width="2.2" />
+                    <polygon points="0,-36 3,-25 13,-22 3,-19 0,-8 -3,-19 -13,-22 -3,-25" fill="#fff7dc" />
+                  </g>
+                  <!-- Mini Ethereal Starlight Stag -->
+                  <g transform="translate(104, 174) scale(0.42)">
+                    <path d="M -22 8 L -28 38 M 14 8 L 22 38" stroke="#5ef2e6" stroke-width="3.5" />
+                    <path d="M -26 4 C -30 -8, -14 -14, 4 -12 L 18 -16 L 26 -42 L 38 -38 L 28 -10 C 28 4, 18 12, 8 12 L -16 12 Z" fill="rgba(94,242,230,0.38)" stroke="#fff0bd" stroke-width="2.6" />
+                    <path d="M 24 -42 L 12 -64 M 30 -42 L 44 -64" stroke="#f5ca74" stroke-width="2.8" />
+                  </g>
+                  <!-- Dynamic Swirling Star-Snow Layer -->
+                  <g id="globe-snow-layer"></g>
+                </g>
+
+                <!-- Glass Rim & Specular Highlight -->
+                <circle cx="150" cy="134" r="98" fill="url(#globeGlassLux)" stroke="rgba(245,202,116,0.62)" stroke-width="2" />
+                <path d="M 82 88 A 76 76 0 0 1 132 52" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" opacity="0.34" />
+
+                <!-- Obsidian & Gold Pedestal -->
+                <path d="M 78 218 Q 150 232 222 218 L 232 242 Q 150 254 68 242 Z" fill="url(#liquidGold)" />
+                <path d="M 68 242 Q 150 254 232 242 L 244 290 Q 150 306 56 290 Z" fill="url(#obsidianPedestal)" stroke="rgba(245,202,116,0.58)" stroke-width="1.4" />
+                <!-- Engraved Gold Plaque -->
+                <rect x="74" y="256" width="152" height="25" rx="6" fill="url(#liquidGold)" stroke="#7a4c1d" stroke-width="1" />
+                <text id="globe-plaque-text" x="150" y="272.5" text-anchor="middle" font-size="11" font-family="serif" font-weight="bold" fill="#2b1704">Merry Christmas · 小小余</text>
+              </svg>
+            </div>
+
+            <div class="globe-wish-box" id="globe-wish-box">轻点星环水晶球，唤醒球内星雪与圣诞心愿 ✨</div>
+
+            <div class="globe-controls">
+              <button type="button" class="lux-btn" id="shake-globe-btn">唤醒星雪旋涡</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANEL 3: BLACK-GOLD VIP PRIVILEGE CARDS -->
+        <section class="ks-panel" id="panel-vouchers">
+          <div class="voucher-summary">
+            <span>专属黑金特权 · 持卡人 <strong id="voucher-owner-name">小小余</strong></span>
+            <span id="voucher-progress-text">已激活 0 / 3 张</span>
+          </div>
+          <div class="voucher-list" id="voucher-list"></div>
+          <div class="all-claimed-banner" id="all-claimed-banner">
+            三张黑金特权卡全部激活！永久归小小余所有 ♥
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ================================================================
+       专属文案配置区 —— 改这里即可 10 秒定制属于你们的圣诞贺卡
+       ================================================================ */
+    const CARD_CONFIG = {
+      toName: "小小余",
+      fromName: "你的大哥",
+      year: "2026",
+      dateLabel: "2026年12月24日 · 平安夜",
+      pageTitle: "星河圣诞夜",
+      pageSubtitle: "2026 平安夜 · 致小小余",
+      letterSalutation: "致我的小小余：",
+      letterParagraphs: [
+        "平安夜的星光落下来的时候，我把今年攒下的所有偏爱和好运，都封进了这棵星河圣诞树下。",
+        "我平时嘴上不太会说那些华丽的话，但每一次看你笑起来的样子，都觉得整个冬夜突然亮得像坠落了一整片极光。",
+        "希望新的一年，风都偏心你，雪都绕着你走，所有突然冒出来的小烦恼都交给我来兜底。你只管开心、只管闪闪发光，剩下的事，有你的大哥在呢。",
+        "圣诞快乐，小小余。不止今晚，往后每个冬天我都想陪你一起看雪。"
+      ],
+      snowGlobeWishes: [
+        "愿小小余被整片星河与温柔偏爱包围 ✨",
+        "想带你去看好多场雪，吃好多顿热乎乎的大餐 ❄️",
+        "你笑起来的样子，比树顶的星芒还耀眼 🌟",
+        "往后每一个圣诞夜，都有你的大哥陪着你 🎄",
+        "降温了要穿暖暖的，手冷随时放我口袋里 🧣",
+        "今晚的所有心愿，我都提前替圣诞老人批准了 🎁",
+        "全世界那么多极光与烟火，我最偏心你这一束 💫",
+        "小小余只管做小朋友，烦恼全部交给我来解决 🦌"
+      ],
+      vouchers: [
+        {
+          id: "feast",
+          tag: "BLACK VIP · 美食",
+          title: "随时召唤美食 / 奶茶黑卡",
+          desc: "无论想喝哪家奶茶、想吃火锅还是浪漫大餐，出示此卡，你的大哥立刻安排到位。",
+          validity: "VALIDITY · 2026 圣诞起随时兑现",
+          code: "NO.1224-01"
+        },
+        {
+          id: "happy",
+          tag: "BLACK VIP · 偏爱",
+          title: "无条件哄开心特权黑卡",
+          desc: "不讲道理、不许顶嘴、只讲爱你。只要小小余有一点点不开心，立刻无条件抱抱哄好。",
+          validity: "VALIDITY · 永久有效 · 无限续杯",
+          code: "NO.1224-02"
+        },
+        {
+          id: "wish",
+          tag: "BLACK VIP · 心愿",
+          title: "平安夜神秘心愿兑换黑卡",
+          desc: "留给小小余心里最想要的那份小礼物或一场专属约会——你说出口，剩下的交给我来实现。",
+          validity: "VALIDITY · 直至你的心愿实现",
+          code: "NO.1224-03"
+        }
+      ],
+      miniBoxLeft: {
+        title: "星雪极光彩蛋 ❄️",
+        message: "施展星河魔法：整片夜空的雪花已化作鎏金星尘，只落在小小余眼前。"
+      },
+      miniBoxRight: {
+        title: "烟花星幕彩蛋 🎆",
+        message: "圣诞老人官方认证：小小余是今年全宇宙最闪耀、最值得被偏爱的人！"
+      },
+      deerLines: [
+        "小小余，平安夜快乐 ✨",
+        "星光灵鹿奉大哥之命守护你",
+        "触碰鹿角，好运即刻降临 🌟",
+        "树下的黑金礼盒正在等你开启"
+      ]
+    };
+
+    /* ================================================================
+       WEB AUDIO CELESTA / MUSIC BOX SYNTHESIZER
+       ================================================================ */
+    class MusicBoxAudio {
+      constructor() {
+        this.ctx = null;
+        this.masterGain = null;
+        this.muted = false;
+        this.musicPlaying = false;
+        this.melodyTimer = null;
+        this.stepIdx = 0;
+        this.melody = [
+          [392.00, 1], [523.25, 1], [523.25, 0.5], [587.33, 0.5], [523.25, 0.5], [493.88, 0.5],
+          [440.00, 1], [440.00, 1], [440.00, 1],
+          [587.33, 1], [587.33, 0.5], [659.25, 0.5], [587.33, 0.5], [523.25, 0.5],
+          [493.88, 1], [392.00, 1], [392.00, 1],
+          [659.25, 1], [659.25, 0.5], [698.46, 0.5], [659.25, 0.5], [587.33, 0.5],
+          [523.25, 1], [440.00, 1], [392.00, 0.5], [392.00, 0.5],
+          [440.00, 1], [587.33, 1], [493.88, 1], [523.25, 2.5], [0, 1],
+          [392.00, 1.5], [440.00, 0.5], [392.00, 1], [329.63, 2.5],
+          [392.00, 1.5], [440.00, 0.5], [392.00, 1], [329.63, 2.5],
+          [587.33, 2], [587.33, 1], [493.88, 2.5],
+          [523.25, 2], [523.25, 1], [392.00, 2.5], [0, 1.5]
+        ];
+      }
+
+      ensureContext() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return false;
+          this.ctx = new AudioCtx();
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.value = this.muted ? 0 : 0.36;
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = "lowpass";
+          filter.frequency.value = 3600;
+          this.masterGain.connect(filter);
+          filter.connect(this.ctx.destination);
+        }
+        if (this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
+        return true;
+      }
+
+      playNote(freq, duration = 1.25, volume = 0.22, delay = 0) {
+        if (this.muted || !freq) return;
+        if (!this.ensureContext()) return;
+        const now = this.ctx.currentTime + delay;
+        const osc1 = this.ctx.createOscillator();
+        const osc2 = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc1.type = "sine";
+        osc1.frequency.setValueAtTime(freq, now);
+        osc2.type = "triangle";
+        osc2.frequency.setValueAtTime(freq * 2, now);
+        const ov = this.ctx.createGain();
+        ov.gain.value = 0.14;
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(volume, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+        osc1.connect(gain);
+        osc2.connect(ov);
+        ov.connect(gain);
+        gain.connect(this.masterGain);
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + duration + 0.05);
+        osc2.stop(now + duration + 0.05);
+      }
+
+      startMelody() {
+        if (!this.ensureContext() || this.musicPlaying) return;
+        this.musicPlaying = true;
+        this.updateButtonUI();
+        const tick = () => {
+          if (!this.musicPlaying) return;
+          const [freq, beats] = this.melody[this.stepIdx];
+          if (freq > 0 && !this.muted) {
+            this.playNote(freq, Math.min(2.1, beats * 0.78 + 0.55), 0.2);
+            if (beats >= 1.5) this.playNote(freq / 2, 1.85, 0.09, 0.02);
+          }
+          this.stepIdx = (this.stepIdx + 1) % this.melody.length;
+          this.melodyTimer = setTimeout(tick, beats * 430);
+        };
+        tick();
+      }
+
+      toggle() {
+        if (!this.ensureContext()) return;
+        if (!this.musicPlaying) {
+          this.muted = false;
+          if (this.masterGain) this.masterGain.gain.value = 0.36;
+          this.startMelody();
+        } else {
+          this.muted = !this.muted;
+          if (this.masterGain) this.masterGain.gain.setTargetAtTime(this.muted ? 0 : 0.36, this.ctx.currentTime, 0.05);
+          this.updateButtonUI();
+        }
+      }
+
+      updateButtonUI() {
+        const btn = document.getElementById("music-toggle-btn");
+        const label = document.getElementById("music-label");
+        const active = this.musicPlaying && !this.muted;
+        btn.classList.toggle("playing", active);
+        label.textContent = active ? "八音盒开" : "八音盒";
+      }
+
+      playStarCascade() {
+        [523.25, 659.25, 783.99, 987.77, 1046.5, 1318.5, 1567.98].forEach((n, i) =>
+          this.playNote(n, 1.5, 0.2, i * 0.09)
+        );
+      }
+      playSupernova() {
+        [392, 523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98, 2093].forEach((n, i) =>
+          this.playNote(n, 1.6, 0.2, i * 0.05)
+        );
+      }
+      playSealBreak() { [587.33, 739.99, 880, 1174.66].forEach((n, i) => this.playNote(n, 1.2, 0.18, i * 0.06)); }
+      playGlobeSwirl() { [1046.5, 1174.66, 1318.5, 1567.98, 1760, 1318.5].forEach((n, i) => this.playNote(n, 0.9, 0.15, i * 0.055)); }
+      playStamp() {
+        this.playNote(165, 0.22, 0.32, 0);
+        this.playNote(659.25, 0.75, 0.18, 0.06);
+        this.playNote(1046.5, 1.0, 0.2, 0.12);
+      }
+      playStagChime() {
+        this.playNote(880, 0.9, 0.17, 0);
+        this.playNote(1318.5, 1.1, 0.18, 0.08);
+        this.playNote(1760, 1.2, 0.14, 0.16);
+      }
+      playShootingStar() { [1760, 1318.5, 1046.5, 783.99].forEach((n, i) => this.playNote(n, 0.7, 0.12, i * 0.045)); }
+      playFirework() { [523.25, 783.99, 1046.5, 1318.5, 1567.98].forEach((n, i) => this.playNote(n, 1.0, 0.18, i * 0.04)); }
+    }
+
+    const audio = new MusicBoxAudio();
+
+    // WeChat built-in browser (iOS/Android) & mobile WebAudio unlock
+    function unlockWeChatAudio() {
+      if (audio.ensureContext() && audio.ctx) {
+        try {
+          const buf = audio.ctx.createBuffer(1, 1, 22050);
+          const src = audio.ctx.createBufferSource();
+          src.buffer = buf;
+          src.connect(audio.ctx.destination);
+          src.start(0);
+        } catch (_) {}
+      }
+    }
+    document.addEventListener("WeixinJSBridgeReady", () => {
+      unlockWeChatAudio();
+      if (!audio.musicPlaying && !audio.muted) {
+        audio.startMelody();
+      }
+    }, false);
+    const firstGestureUnlock = () => {
+      unlockWeChatAudio();
+      window.removeEventListener("touchstart", firstGestureUnlock);
+      window.removeEventListener("pointerdown", firstGestureUnlock);
+    };
+    window.addEventListener("touchstart", firstGestureUnlock, { passive: true });
+    window.addEventListener("pointerdown", firstGestureUnlock, { passive: true });
+
+    /* ================================================================
+       STATE & HELPERS
+       ================================================================ */
+    const SVG_NS = "http://www.w3.org/2000/svg";
+    function svgEl(tag, attrs = {}) {
+      const el = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+      return el;
+    }
+
+    const state = {
+      treeLit: false,
+      giftLanded: false,
+      giftOpened: false,
+      letterOpened: false,
+      sleighFlying: false,
+      starSnowUntil: 0,
+      wishIndex: 0,
+      deerLineIndex: 0,
+      claimedVouchers: new Set()
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem("xmas_lux_claimed_v1") || "[]");
+      if (Array.isArray(saved)) saved.forEach(id => state.claimedVouchers.add(id));
+    } catch (_) {}
+
+    /* ================================================================
+       DYNAMIC RESPONSIVE VIEWBOX (Desktop Panorama + Mobile Portrait)
+       ================================================================ */
+    const sceneSvg = document.getElementById("scene-svg");
+    function updateResponsiveViewBox() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const aspect = w / Math.max(h, 1);
+
+      let vbW, vbH, vbX, vbY;
+      if (aspect >= 1.35) {
+        vbH = 900;
+        vbW = Math.min(1820, Math.max(1220, vbH * aspect));
+        vbX = 700 - vbW / 2;
+        vbY = 0;
+      } else if (aspect >= 0.85) {
+        vbW = 940;
+        vbH = vbW / aspect;
+        vbX = 700 - vbW / 2;
+        vbY = Math.min(20, 910 - vbH);
+      } else {
+        vbW = 540;
+        vbH = vbW / aspect;
+        vbX = 700 - vbW / 2;
+        vbY = 960 - vbH;
+      }
+      sceneSvg.setAttribute("viewBox", `${vbX.toFixed(1)} ${vbY.toFixed(1)} ${vbW.toFixed(1)} ${vbH.toFixed(1)}`);
+    }
+    updateResponsiveViewBox();
+    window.addEventListener("resize", updateResponsiveViewBox);
+
+    /* ================================================================
+       3D MOUSE PARALLAX + CURSOR STARDUST TRAIL
+       ================================================================ */
+    const parallax = { tx: 0, ty: 0, cx: 0, cy: 0 };
+    let lastCursorDust = 0;
+
+    function initParallaxAndCursorTrail() {
+      window.addEventListener("pointermove", e => {
+        const nx = (e.clientX / Math.max(window.innerWidth, 1) - 0.5) * 2;
+        const ny = (e.clientY / Math.max(window.innerHeight, 1) - 0.5) * 2;
+        parallax.tx = nx;
+        parallax.ty = ny;
+
+        // Subtle glowing stardust trail on sky movement
+        const now = performance.now();
+        if (now - lastCursorDust > 48 && !document.getElementById("keepsake-modal").classList.contains("open")) {
+          lastCursorDust = now;
+          const pt = sceneSvg.createSVGPoint();
+          pt.x = e.clientX;
+          pt.y = e.clientY;
+          const ctm = sceneSvg.getScreenCTM();
+          if (ctm) {
+            const sp = pt.matrixTransform(ctm.inverse());
+            spawnCursorSpark(sp.x, sp.y);
+          }
+        }
+      }, { passive: true });
+    }
+
+    function spawnCursorSpark(x, y) {
+      const layer = document.getElementById("cursor-dust-layer");
+      const color = Math.random() > 0.35 ? "#ffe7a3" : "#5ef2e6";
+      const r = 1.6 + Math.random() * 1.8;
+      const dot = svgEl("circle", { cx: x, cy: y, r, fill: color, opacity: "0.85" });
+      layer.appendChild(dot);
+      const t0 = performance.now();
+      const life = 520;
+      const vy = 12 + Math.random() * 16;
+      function step(t) {
+        const p = (t - t0) / life;
+        if (p >= 1) { dot.remove(); return; }
+        dot.setAttribute("cy", (y + vy * p).toFixed(1));
+        dot.setAttribute("opacity", (0.85 * (1 - p)).toFixed(2));
+        dot.setAttribute("r", (r * (1 - p * 0.7)).toFixed(1));
+        requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    /* ================================================================
+       COPY & UI INITIALIZATION
+       ================================================================ */
+    function initCopy() {
+      document.title = `${CARD_CONFIG.pageTitle} · 致${CARD_CONFIG.toName}的专属礼盒`;
+      document.getElementById("sky-title").textContent = CARD_CONFIG.pageTitle;
+      document.getElementById("sky-subtitle").textContent = CARD_CONFIG.pageSubtitle;
+      document.getElementById("envelope-to-label").textContent = `TO · ${CARD_CONFIG.toName}`;
+      document.getElementById("letter-salutation").textContent = CARD_CONFIG.letterSalutation;
+      document.getElementById("letter-sign-name").textContent = `—— ${CARD_CONFIG.fromName}`;
+      document.getElementById("letter-sign-date").textContent = CARD_CONFIG.dateLabel;
+      document.getElementById("globe-plaque-text").textContent = `Merry Christmas · ${CARD_CONFIG.toName}`;
+      document.getElementById("voucher-owner-name").textContent = CARD_CONFIG.toName;
+
+      const bodyEl = document.getElementById("letter-body");
+      bodyEl.innerHTML = "";
+      CARD_CONFIG.letterParagraphs.forEach(text => {
+        const p = document.createElement("p");
+        p.textContent = text;
+        bodyEl.appendChild(p);
+      });
+      renderVouchers();
+    }
+
+    function setStoryPrompt(text) {
+      const box = document.getElementById("story-prompt");
+      const span = document.getElementById("story-prompt-text");
+      if (!text) { box.classList.remove("visible"); return; }
+      span.textContent = text;
+      box.classList.add("visible");
+    }
+
+    let toastTimer = null;
+    function showEggToast(title, msg, duration = 4200) {
+      const toast = document.getElementById("egg-toast");
+      document.getElementById("egg-toast-title").textContent = title;
+      document.getElementById("egg-toast-msg").textContent = msg;
+      toast.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), duration);
+    }
+
+    /* ================================================================
+       PROCEDURAL STARFIELD & LUMINOUS TREE CRYSTAL NODES
+       ================================================================ */
+    function initStars() {
+      const layer = document.getElementById("starfield-layer");
+      let seed = 20261224;
+      const rand = () => {
+        seed = (seed * 1664525 + 1013904223) % 4294967296;
+        return seed / 4294967296;
+      };
+
+      for (let i = 0; i < 150; i++) {
+        const x = -380 + rand() * 2160;
+        const y = -460 + rand() * 1060;
+        const r = 0.7 + rand() * 2.1;
+        const dur = (2.0 + rand() * 3.6).toFixed(2) + "s";
+        const delay = (rand() * 3.8).toFixed(2) + "s";
+
+        if (i % 6 === 0) {
+          const s = r * 3.1;
+          const d = `M ${x} ${y - s} Q ${x} ${y} ${x + s} ${y} Q ${x} ${y} ${x} ${y + s} Q ${x} ${y} ${x - s} ${y} Q ${x} ${y} ${x} ${y - s} Z`;
+          layer.appendChild(svgEl("path", {
+            d,
+            fill: i % 12 === 0 ? "#ffe7a3" : "#b8f7f0",
+            class: "star-twinkle",
+            style: `--dur:${dur};--delay:${delay}`
+          }));
+        } else {
+          layer.appendChild(svgEl("circle", {
+            cx: x.toFixed(1),
+            cy: y.toFixed(1),
+            r: r.toFixed(1),
+            fill: rand() > 0.6 ? "#ffe7a3" : "#e8f3ff",
+            class: "star-twinkle",
+            style: `--dur:${dur};--delay:${delay}`
+          }));
+        }
+      }
+    }
+
+    const TREE_NODE_COORDS = [
+      // Spiral & faceted crystal nodes from crown down to base
+      [700, 266, "#fff5cc", 3.6], [678, 304, "#5ef2e6", 3.2], [724, 316, "#f5ca74", 3.8],
+      [660, 344, "#fff5cc", 3.8], [704, 354, "#ff6b85", 3.4], [744, 368, "#5ef2e6", 3.4],
+      [638, 396, "#f5ca74", 4.2], [682, 404, "#fff5cc", 3.5], [734, 412, "#f5ca74", 4.4], [766, 422, "#5ef2e6", 3.6],
+      [614, 464, "#5ef2e6", 4.0], [662, 472, "#ff6b85", 3.8], [712, 478, "#fff5cc", 4.4], [758, 488, "#f5ca74", 4.0], [790, 502, "#fff5cc", 3.5],
+      [602, 520, "#f5ca74", 4.4], [648, 536, "#5ef2e6", 3.8], [700, 546, "#fff5cc", 4.6], [750, 554, "#ff6b85", 4.0], [800, 566, "#f5ca74", 4.2],
+      [582, 594, "#fff5cc", 4.5], [634, 604, "#f5ca74", 4.4], [686, 612, "#5ef2e6", 4.0], [742, 616, "#fff5cc", 4.6], [796, 618, "#f5ca74", 4.5], [824, 624, "#5ef2e6", 3.6],
+      [562, 668, "#5ef2e6", 4.4], [614, 678, "#ff6b85", 4.2], [668, 686, "#f5ca74", 4.8], [726, 690, "#fff5cc", 4.8], [784, 688, "#5ef2e6", 4.4], [836, 684, "#f5ca74", 4.5],
+      [584, 706, "#fff5cc", 4.2], [646, 712, "#f5ca74", 4.4], [756, 712, "#f5ca74", 4.4], [818, 706, "#fff5cc", 4.2]
+    ];
+
+    function initTreeNodes() {
+      const layer = document.getElementById("tree-nodes-layer");
+      TREE_NODE_COORDS.forEach(([x, y, color, r], idx) => {
+        const g = svgEl("g", {
+          class: "tree-node",
+          style: `--dur:${(1.7 + (idx % 5) * 0.34).toFixed(2)}s;--delay:${((idx % 7) * 0.2).toFixed(2)}s`
+        });
+        g.appendChild(svgEl("circle", { cx: x, cy: y, r: r * 2.5, fill: color, opacity: "0.26" }));
+        // Diamond star node for luxury jewel look
+        const s = r * 1.45;
+        g.appendChild(svgEl("path", {
+          d: `M ${x} ${y - s} Q ${x} ${y} ${x + s} ${y} Q ${x} ${y} ${x} ${y + s} Q ${x} ${y} ${x - s} ${y} Z`,
+          fill: color,
+          filter: "url(#neonGlow)"
+        }));
+        g.appendChild(svgEl("circle", { cx: x, cy: y, r: r * 0.42, fill: "#ffffff" }));
+        layer.appendChild(g);
+      });
+    }
+
+    /* ================================================================
+       PARALLAX SNOWFALL & FRAME LOOP
+       ================================================================ */
+    const snowParticles = [];
+    function initSnowfall() {
+      const layer = document.getElementById("snowfall-layer");
+      for (let i = 0; i < 72; i++) {
+        const depth = 0.4 + Math.random() * 1.05;
+        const r = 1.2 + depth * 2.2;
+        const x = -280 + Math.random() * 1960;
+        const y = -480 + Math.random() * 1440;
+        const el = svgEl("circle", {
+          cx: x, cy: y, r: r.toFixed(1),
+          fill: i % 5 === 0 ? "#ffe7a3" : "#eef6ff",
+          opacity: (0.24 + depth * 0.48).toFixed(2)
+        });
+        layer.appendChild(el);
+        snowParticles.push({
+          el, x, y, r,
+          vy: 22 + depth * 42,
+          vx: -6 + Math.random() * 16,
+          phase: Math.random() * Math.PI * 2,
+          sway: 10 + Math.random() * 18,
+          isGoldBase: i % 5 === 0
+        });
+      }
+    }
+
+    let lastFrameTime = performance.now();
+    const pSky = document.getElementById("parallax-sky");
+    const pMid = document.getElementById("parallax-mid");
+    const pHero = document.getElementById("parallax-hero");
+
+    function animateWorld(now) {
+      const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
+      lastFrameTime = now;
+
+      // Smooth 3D Parallax interpolation
+      parallax.cx += (parallax.tx - parallax.cx) * Math.min(1, dt * 4.5);
+      parallax.cy += (parallax.ty - parallax.cy) * Math.min(1, dt * 4.5);
+      pSky.setAttribute("transform", `translate(${(-parallax.cx * 10).toFixed(2)}, ${(-parallax.cy * 6).toFixed(2)})`);
+      pMid.setAttribute("transform", `translate(${(-parallax.cx * 18).toFixed(2)}, ${(-parallax.cy * 8).toFixed(2)})`);
+      pHero.setAttribute("transform", `translate(${(parallax.cx * 6).toFixed(2)}, ${(parallax.cy * 3).toFixed(2)})`);
+
+      const isStarSnow = now < state.starSnowUntil;
+      for (const p of snowParticles) {
+        p.y += p.vy * dt * (isStarSnow ? 1.35 : 1);
+        p.phase += dt * 1.45;
+        p.x += (p.vx + Math.sin(p.phase) * p.sway) * dt;
+        if (p.y > 960) { p.y = -460; p.x = -280 + Math.random() * 1960; }
+        if (p.x < -340) p.x = 1720;
+        if (p.x > 1740) p.x = -320;
+        p.el.setAttribute("cx", p.x.toFixed(1));
+        p.el.setAttribute("cy", p.y.toFixed(1));
+        p.el.setAttribute("fill", isStarSnow ? (p.phase % 2 > 0.7 ? "#ffe7a3" : "#5ef2e6") : (p.isGoldBase ? "#ffe7a3" : "#eef6ff"));
+      }
+
+      stepSnowGlobe(dt);
+      requestAnimationFrame(animateWorld);
+    }
+
+    /* ================================================================
+       PARTICLE EFFECTS: COMET TRAIL, SUPERNOVA BURST, METEORS, FIREWORKS
+       ================================================================ */
+    function spawnCometSpark(x, y, color = "#ffe7a3", r = 3.0) {
+      const layer = document.getElementById("sleigh-trail-layer");
+      const dot = svgEl("circle", { cx: x, cy: y, r, fill: color, opacity: "0.95", filter: "url(#neonGlow)" });
+      layer.appendChild(dot);
+      const t0 = performance.now();
+      const life = 820 + Math.random() * 480;
+      const vx = -14 + (Math.random() - 0.5) * 24;
+      const vy = 8 + Math.random() * 24;
+      function frame(t) {
+        const p = (t - t0) / life;
+        if (p >= 1) { dot.remove(); return; }
+        dot.setAttribute("cx", (x + vx * p).toFixed(1));
+        dot.setAttribute("cy", (y + vy * p).toFixed(1));
+        dot.setAttribute("opacity", (1 - p).toFixed(2));
+        dot.setAttribute("r", Math.max(0.3, r * (1 - p * 0.75)).toFixed(1));
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function spawnSupernovaBurst(cx, cy, count = 48) {
+      const layer = document.getElementById("burst-particle-layer");
+      const colors = ["#fff6d4", "#f5ca74", "#5ef2e6", "#ff5e7e", "#a28cff"];
+      for (let i = 0; i < count; i++) {
+        const angle = -Math.PI * (0.08 + Math.random() * 0.84);
+        const speed = 160 + Math.random() * 340;
+        const vx = Math.cos(angle) * speed;
+        const vy = Math.sin(angle) * speed - 75;
+        const color = colors[i % colors.length];
+        let node;
+        if (i % 5 === 0) {
+          node = svgEl("path", {
+            d: "M0 5 C0 5,-6 0,-6 -3.5 C-6 -6,-3.5 -8,-1.5 -8 C-0.5 -8,0 -7,0 -6 C0 -7,0.5 -8,1.5 -8 C3.5 -8,6 -6,6 -3.5 C6 0,0 5,0 5 Z",
+            fill: "#ff5e7e"
+          });
+        } else if (i % 2 === 0) {
+          node = svgEl("path", {
+            d: "M 0 -7 Q 0 0 7 0 Q 0 0 0 7 Q 0 0 -7 0 Z",
+            fill: color
+          });
+        } else {
+          node = svgEl("circle", { r: (2.2 + Math.random() * 2.8).toFixed(1), fill: color });
+        }
+        node.setAttribute("transform", `translate(${cx},${cy})`);
+        layer.appendChild(node);
+
+        const t0 = performance.now();
+        const life = 1150 + Math.random() * 720;
+        const rot = (Math.random() - 0.5) * 360;
+        function step(t) {
+          const dt = (t - t0) / 1000;
+          const p = (t - t0) / life;
+          if (p >= 1) { node.remove(); return; }
+          const x = cx + vx * dt;
+          const y = cy + vy * dt + 230 * dt * dt;
+          const s = 1 - p * 0.45;
+          node.setAttribute("transform", `translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${(rot * dt).toFixed(0)}) scale(${s.toFixed(2)})`);
+          node.setAttribute("opacity", (1 - Math.pow(p, 1.7)).toFixed(2));
+          requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+    }
+
+    function spawnShootingStar(startX, startY) {
+      const layer = document.getElementById("shooting-star-layer");
+      const angle = Math.PI * (0.14 + Math.random() * 0.14);
+      const dist = 290 + Math.random() * 160;
+      const dx = Math.cos(angle) * dist;
+      const dy = Math.sin(angle) * dist;
+
+      const line = svgEl("line", {
+        x1: startX, y1: startY, x2: startX, y2: startY,
+        stroke: "#fff5d4", "stroke-width": "2.6", "stroke-linecap": "round", filter: "url(#neonGlow)"
+      });
+      const head = svgEl("circle", { cx: startX, cy: startY, r: 3.6, fill: "#ffffff", filter: "url(#neonGlow)" });
+      layer.appendChild(line);
+      layer.appendChild(head);
+
+      const t0 = performance.now();
+      const dur = 760;
+      function step(t) {
+        const p = (t - t0) / dur;
+        if (p >= 1) { line.remove(); head.remove(); return; }
+        const ease = 1 - Math.pow(1 - p, 2.2);
+        const hx = startX + dx * ease;
+        const hy = startY + dy * ease;
+        const tailP = Math.max(0, ease - 0.3);
+        line.setAttribute("x1", (startX + dx * tailP).toFixed(1));
+        line.setAttribute("y1", (startY + dy * tailP).toFixed(1));
+        line.setAttribute("x2", hx.toFixed(1));
+        line.setAttribute("y2", hy.toFixed(1));
+        line.setAttribute("opacity", (1 - p).toFixed(2));
+        head.setAttribute("cx", hx.toFixed(1));
+        head.setAttribute("cy", hy.toFixed(1));
+        head.setAttribute("opacity", (1 - p).toFixed(2));
+        requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    function launchFirework(cx, cy) {
+      const layer = document.getElementById("firework-layer");
+      const palette = ["#fff5cc", "#f5ca74", "#5ef2e6", "#ff5e7e", "#9d82ff"];
+      const rays = 28;
+      for (let i = 0; i < rays; i++) {
+        const a = (i / rays) * Math.PI * 2 + (Math.random() - 0.5) * 0.12;
+        const dist = 68 + Math.random() * 64;
+        const color = palette[i % palette.length];
+        const dot = svgEl("circle", { cx, cy, r: 3.2, fill: color, filter: "url(#neonGlow)" });
+        layer.appendChild(dot);
+        const t0 = performance.now();
+        const life = 1050 + Math.random() * 340;
+        function step(t) {
+          const p = (t - t0) / life;
+          if (p >= 1) { dot.remove(); return; }
+          const ease = 1 - Math.pow(1 - p, 3);
+          dot.setAttribute("cx", (cx + Math.cos(a) * dist * ease).toFixed(1));
+          dot.setAttribute("cy", (cy + Math.sin(a) * dist * ease + 28 * p * p).toFixed(1));
+          dot.setAttribute("r", (3.2 * (1 - p * 0.65)).toFixed(1));
+          dot.setAttribute("opacity", (1 - Math.pow(p, 1.5)).toFixed(2));
+          requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+    }
+
+    /* ================================================================
+       ACT 1: CELESTIAL SANTA SLEIGH & FALLING STARLIGHT GIFT ORB
+       ================================================================ */
+    function flySantaSleigh(dropGift = false) {
+      if (state.sleighFlying) return;
+      state.sleighFlying = true;
+      const sleigh = document.getElementById("santa-sleigh-group");
+      sleigh.setAttribute("opacity", "1");
+
+      const start = performance.now();
+      const duration = 4200;
+      let dropped = false;
+      let lastTrail = 0;
+
+      const P0 = { x: 140, y: 245 };
+      const P1 = { x: 490, y: 66 };
+      const P2 = { x: 900, y: 68 };
+      const P3 = { x: 1290, y: 205 };
+
+      const cubic = (t, a, b, c, d) => {
+        const u = 1 - t;
+        return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c + t * t * t * d;
+      };
+
+      function step(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const x = cubic(t, P0.x, P1.x, P2.x, P3.x);
+        const y = cubic(t, P0.y, P1.y, P2.y, P3.y);
+        const t2 = Math.min(1, t + 0.01);
+        const nx = cubic(t2, P0.x, P1.x, P2.x, P3.x);
+        const ny = cubic(t2, P0.y, P1.y, P2.y, P3.y);
+        const angle = (Math.atan2(ny - y, nx - x) * 180) / Math.PI;
+        const scale = 0.72 + Math.sin(t * Math.PI) * 0.22;
+
+        sleigh.setAttribute("transform", `translate(${x.toFixed(1)}, ${y.toFixed(1)}) rotate(${angle.toFixed(1)}) scale(${scale.toFixed(2)})`);
+
+        if (now - lastTrail > 32) {
+          lastTrail = now;
+          spawnCometSpark(x - 42, y + 12, Math.random() > 0.35 ? "#ffe7a3" : "#5ef2e6", 2.2 + Math.random() * 2.2);
+        }
+
+        if (dropGift && !dropped && t >= 0.46) {
+          dropped = true;
+          dropStarlightGift(x, y + 16);
+        }
+
+        if (t < 1) requestAnimationFrame(step);
+        else {
+          sleigh.setAttribute("opacity", "0");
+          state.sleighFlying = false;
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    function dropStarlightGift(startX, startY) {
+      const orb = document.getElementById("falling-star-gift");
+      orb.setAttribute("opacity", "1");
+      const t0 = performance.now();
+      const dur = 1850;
+      const targetX = 700;
+      const targetY = 735;
+      let lastSpark = 0;
+
+      function step(now) {
+        const p = Math.min(1, (now - t0) / dur);
+        const ease = 1 - Math.pow(1 - p, 2);
+        const curX = startX + (targetX - startX) * p + Math.sin(p * Math.PI * 3) * 28 * (1 - p);
+        const curY = startY + (targetY - startY) * ease;
+        const spin = p * 360;
+        orb.setAttribute("transform", `translate(${curX.toFixed(1)}, ${curY.toFixed(1)}) rotate(${spin.toFixed(0)})`);
+
+        if (now - lastSpark > 45) {
+          lastSpark = now;
+          spawnCometSpark(curX, curY, "#fff2c2", 2.4);
+        }
+
+        if (p < 1) requestAnimationFrame(step);
+        else {
+          orb.setAttribute("opacity", "0");
+          landHeroGift();
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    function landHeroGift() {
+      if (state.giftLanded) return;
+      state.giftLanded = true;
+      const gift = document.getElementById("hero-gift");
+      gift.classList.add("landed");
+      spawnSupernovaBurst(700, 742, 22);
+      document.getElementById("tree-star-group").classList.add("invite-pulse");
+      setStoryPrompt("星河礼盒已降临！轻点树顶星芒，点亮整棵星光圣诞树 ✨");
+    }
+
+    /* ================================================================
+       ACT 2: LASER-DRAW SPIRAL TREE IGNITION & SUPERNOVA UNWRAPPING
+       ================================================================ */
+    function lightChristmasTree(autoFollowWithGift = false) {
+      if (state.treeLit) {
+        audio.playStarCascade();
+        spawnSupernovaBurst(700, 218, 20);
+        if (!state.sleighFlying) flySantaSleigh(false);
+        return;
+      }
+      state.treeLit = true;
+      audio.ensureContext();
+      audio.playStarCascade();
+      audio.startMelody();
+
+      const star = document.getElementById("tree-star-group");
+      star.classList.remove("invite-pulse");
+      star.classList.add("lit");
+      document.getElementById("star-halo").setAttribute("opacity", "1");
+      document.getElementById("tree-back-aura").setAttribute("opacity", "0.52");
+      document.getElementById("tree-ice-reflection").setAttribute("opacity", "0.82");
+      spawnSupernovaBurst(700, 218, 28);
+
+      // Laser-draw the 3D golden & cyan spiral light-ribbons down the tree!
+      document.getElementById("spiral-ribbon-glow").classList.add("lit");
+      document.getElementById("spiral-ribbon-core").classList.add("lit");
+      setTimeout(() => document.getElementById("spiral-ribbon-sub").classList.add("lit"), 260);
+
+      // Cascade crystal starlight nodes from top to bottom
+      const nodes = document.querySelectorAll(".tree-node");
+      nodes.forEach((n, idx) => {
+        setTimeout(() => n.classList.add("lit"), 120 + idx * 42);
+      });
+
+      const gift = document.getElementById("hero-gift");
+      setTimeout(() => {
+        gift.classList.add("ready-glow");
+        if (autoFollowWithGift) unwrapHeroGift();
+        else setStoryPrompt("星河圣诞树已点亮！轻点或长按树下黑金红礼盒，开启惊喜 🎁");
+      }, 950);
+    }
+
+    let unwrapInProgress = false;
+    function unwrapHeroGift() {
+      if (!state.giftLanded) return;
+      if (state.giftOpened) { openKeepsakeModal(); return; }
+      if (!state.treeLit) { lightChristmasTree(true); return; }
+      if (unwrapInProgress) return;
+      unwrapInProgress = true;
+
+      audio.ensureContext();
+      const gift = document.getElementById("hero-gift");
+      gift.classList.remove("ready-glow");
+      gift.classList.add("untying");
+      audio.playSupernova();
+
+      setTimeout(() => gift.classList.add("shaking"), 180);
+
+      setTimeout(() => {
+        gift.classList.remove("shaking");
+        gift.classList.add("opened");
+        state.giftOpened = true;
+        spawnSupernovaBurst(700, 710, 60);
+        launchFirework(520, 195);
+        setTimeout(() => launchFirework(875, 185), 180);
+        document.getElementById("reopen-gift-btn").classList.remove("hidden-pill");
+        setStoryPrompt("惊喜已开启！轻触星光灵鹿、两旁礼盒或夜空还有彩蛋 ✨");
+      }, 540);
+
+      setTimeout(() => {
+        unwrapInProgress = false;
+        openKeepsakeModal();
+      }, 1150);
+    }
+
+    function initHeroGiftInteraction() {
+      const gift = document.getElementById("hero-gift");
+      const ring = document.getElementById("bow-progress-ring");
+      let holdTimer = null;
+      let holdStart = 0;
+      let pointerDown = false;
+      const HOLD_MS = 400;
+
+      const resetRing = () => {
+        ring.style.transition = "stroke-dashoffset 0.2s ease";
+        ring.setAttribute("stroke-dashoffset", "226");
+      };
+
+      gift.addEventListener("pointerdown", e => {
+        if (!state.giftLanded) return;
+        if (state.giftOpened) { openKeepsakeModal(); return; }
+        e.stopPropagation();
+        pointerDown = true;
+        holdStart = performance.now();
+        ring.style.transition = `stroke-dashoffset ${HOLD_MS}ms linear`;
+        ring.setAttribute("stroke-dashoffset", "0");
+        holdTimer = setTimeout(() => {
+          pointerDown = false;
+          resetRing();
+          unwrapHeroGift();
+        }, HOLD_MS);
+      });
+
+      window.addEventListener("pointerup", e => {
+        if (!pointerDown) return;
+        e.stopPropagation();
+        pointerDown = false;
+        clearTimeout(holdTimer);
+        const elapsed = performance.now() - holdStart;
+        resetRing();
+        if (elapsed < HOLD_MS) unwrapHeroGift();
+      });
+
+      gift.addEventListener("pointercancel", () => {
+        pointerDown = false;
+        clearTimeout(holdTimer);
+        resetRing();
+      });
+    }
+
+    /* ================================================================
+       ACT 3: BLACK-GOLD KEEPSAKE MODAL LOGIC
+       ================================================================ */
+    const modal = document.getElementById("keepsake-modal");
+    function openKeepsakeModal(initialTab = null) {
+      modal.classList.add("open");
+      if (initialTab) switchKeepsakeTab(initialTab);
+    }
+    function closeKeepsakeModal() { modal.classList.remove("open"); }
+
+    function switchKeepsakeTab(tabName) {
+      document.querySelectorAll(".ks-tab").forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      document.querySelectorAll(".ks-panel").forEach(p => {
+        p.classList.toggle("active", p.id === `panel-${tabName}`);
+      });
+      if (tabName === "globe") swirlSnowGlobe(false);
+    }
+
+    function openLoveLetter() {
+      if (state.letterOpened) return;
+      state.letterOpened = true;
+      audio.playSealBreak();
+      document.getElementById("envelope-stage").style.display = "none";
+      document.getElementById("letter-card").classList.add("opened");
+    }
+
+    // Interactive Armillary Snow Globe Physics
+    const globeFlakes = [];
+    let globeSwirlEnergy = 0;
+
+    function initSnowGlobe() {
+      const layer = document.getElementById("globe-snow-layer");
+      for (let i = 0; i < 48; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const rad = Math.sqrt(Math.random()) * 86;
+        const x = 150 + Math.cos(a) * rad;
+        const y = 134 + Math.sin(a) * rad;
+        const r = 1.2 + Math.random() * 2.1;
+        const el = svgEl("circle", {
+          cx: x, cy: y, r: r.toFixed(1),
+          fill: i % 3 === 0 ? "#ffe7a3" : "#ffffff",
+          opacity: (0.45 + Math.random() * 0.5).toFixed(2)
+        });
+        layer.appendChild(el);
+        globeFlakes.push({
+          el, x, y,
+          vx: (Math.random() - 0.5) * 14,
+          vy: 14 + Math.random() * 24,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+    }
+
+    function stepSnowGlobe(dt) {
+      if (!modal.classList.contains("open")) return;
+      globeSwirlEnergy = Math.max(0, globeSwirlEnergy - dt * 0.72);
+      for (const f of globeFlakes) {
+        f.phase += dt * (2 + globeSwirlEnergy * 5);
+        if (globeSwirlEnergy > 0.05) {
+          const dx = f.x - 150;
+          const dy = f.y - 130;
+          f.vx += (-dy * 0.08 + Math.cos(f.phase) * 32) * globeSwirlEnergy * dt * 6;
+          f.vy += (dx * 0.05 - 30) * globeSwirlEnergy * dt * 3;
+          f.vx *= 0.96;
+          f.vy *= 0.96;
+        } else {
+          f.vx = Math.sin(f.phase) * 14;
+          f.vy = Math.min(34, f.vy + 22 * dt);
+        }
+        f.x += f.vx * dt;
+        f.y += f.vy * dt;
+
+        const distX = f.x - 150;
+        const distY = f.y - 134;
+        const dist = Math.hypot(distX, distY);
+        if (dist > 90) {
+          const angle = Math.atan2(distY, distX);
+          f.x = 150 + Math.cos(angle) * (85 + Math.random() * 3);
+          f.y = 134 + Math.sin(angle) * (85 + Math.random() * 3);
+          f.vx = -Math.cos(angle) * (18 + Math.random() * 20);
+          f.vy = -Math.sin(angle) * (18 + Math.random() * 20) + 10;
+        }
+        if (f.y > 192 && globeSwirlEnergy < 0.15) {
+          f.y = 50 + Math.random() * 24;
+          f.x = 84 + Math.random() * 132;
+          f.vy = 12 + Math.random() * 16;
+        }
+        f.el.setAttribute("cx", f.x.toFixed(1));
+        f.el.setAttribute("cy", f.y.toFixed(1));
+      }
+    }
+
+    function swirlSnowGlobe(showNextWish = true) {
+      const box = document.getElementById("globe-svg-box");
+      box.classList.remove("shaking");
+      void box.offsetWidth;
+      box.classList.add("shaking");
+      globeSwirlEnergy = 1.4;
+      for (const f of globeFlakes) {
+        const a = Math.random() * Math.PI * 2;
+        const rad = 14 + Math.sqrt(Math.random()) * 72;
+        f.x = 150 + Math.cos(a) * rad;
+        f.y = 134 + Math.sin(a) * rad;
+        f.vx = (Math.random() - 0.5) * 95;
+        f.vy = (Math.random() - 0.6) * 85;
+      }
+      if (showNextWish) {
+        audio.playGlobeSwirl();
+        const wishBox = document.getElementById("globe-wish-box");
+        const wish = CARD_CONFIG.snowGlobeWishes[state.wishIndex % CARD_CONFIG.snowGlobeWishes.length];
+        state.wishIndex++;
+        wishBox.style.opacity = "0";
+        setTimeout(() => {
+          wishBox.textContent = wish;
+          wishBox.style.opacity = "1";
+        }, 160);
+      }
+    }
+
+    // Black-Gold VIP Vouchers
+    function renderVouchers() {
+      const list = document.getElementById("voucher-list");
+      list.innerHTML = "";
+      CARD_CONFIG.vouchers.forEach(v => {
+        const isClaimed = state.claimedVouchers.has(v.id);
+        const el = document.createElement("div");
+        el.className = `voucher-ticket${isClaimed ? " claimed" : ""}`;
+        el.dataset.voucherId = v.id;
+        el.innerHTML = `
+          <div class="voucher-main">
+            <div class="voucher-meta">
+              <span class="voucher-tag">${v.tag}</span>
+              <span class="voucher-code">${v.code}</span>
+            </div>
+            <h4 class="voucher-title">${v.title}</h4>
+            <p class="voucher-desc">${v.desc}</p>
+            <div class="voucher-valid">${v.validity}</div>
+          </div>
+          <div class="voucher-stub">
+            <button type="button" class="claim-btn" data-claim="${v.id}">激活黑卡</button>
+            <div class="stamp-seal" aria-label="已激活生效">
+              <span>${CARD_CONFIG.toName}</span>
+              <span>已生效 ♥</span>
+            </div>
+          </div>
+        `;
+        list.appendChild(el);
+      });
+      updateVoucherProgress();
+    }
+
+    function updateVoucherProgress() {
+      const total = CARD_CONFIG.vouchers.length;
+      const count = state.claimedVouchers.size;
+      document.getElementById("voucher-progress-text").textContent = `已激活 ${count} / ${total} 张`;
+      document.getElementById("all-claimed-banner").classList.toggle("show", count >= total);
+    }
+
+    function claimVoucher(id) {
+      if (state.claimedVouchers.has(id)) return;
+      state.claimedVouchers.add(id);
+      try { localStorage.setItem("xmas_lux_claimed_v1", JSON.stringify([...state.claimedVouchers])); } catch (_) {}
+      audio.playStamp();
+      const ticket = document.querySelector(`.voucher-ticket[data-voucher-id="${id}"]`);
+      if (ticket) ticket.classList.add("claimed");
+      updateVoucherProgress();
+      if (state.claimedVouchers.size >= CARD_CONFIG.vouchers.length) {
+        setTimeout(() => audio.playStarCascade(), 220);
+      }
+    }
+
+    /* ================================================================
+       EASTER EGGS & EVENT BINDING
+       ================================================================ */
+    function showStagSpeech(text) {
+      const layer = document.getElementById("deer-speech-layer");
+      layer.innerHTML = "";
+      const g = svgEl("g", { transform: "translate(502, 576)" });
+      const pillW = Math.max(150, text.length * 13 + 28);
+      g.appendChild(svgEl("rect", {
+        x: -pillW / 2, y: -22, width: pillW, height: 34, rx: 17,
+        fill: "rgba(6, 15, 34, 0.9)", stroke: "#5ef2e6", "stroke-width": "1.2"
+      }));
+      const t = svgEl("text", {
+        x: 0, y: -1, "text-anchor": "middle", fill: "#fff5d4",
+        "font-size": "12.5", "font-family": "var(--sans)"
+      });
+      t.textContent = text;
+      g.appendChild(t);
+      layer.appendChild(g);
+      setTimeout(() => {
+        g.style.transition = "opacity 0.5s ease";
+        g.style.opacity = "0";
+        setTimeout(() => g.remove(), 520);
+      }, 2500);
+    }
+
+    function bindAllEvents() {
+      document.getElementById("tree-star-group").addEventListener("click", e => {
+        e.stopPropagation();
+        lightChristmasTree(false);
+      });
+
+      initHeroGiftInteraction();
+
+      // Ethereal Starlight Stag
+      const stagVisual = document.getElementById("stag-visual");
+      document.getElementById("deer-companion").addEventListener("click", e => {
+        e.stopPropagation();
+        audio.ensureContext();
+        audio.playStagChime();
+        stagVisual.classList.remove("stag-surge");
+        void stagVisual.offsetWidth;
+        stagVisual.classList.add("stag-surge");
+        spawnSupernovaBurst(522, 622, 16);
+        const line = CARD_CONFIG.deerLines[state.deerLineIndex % CARD_CONFIG.deerLines.length];
+        state.deerLineIndex++;
+        showStagSpeech(line);
+      });
+
+      // Floating Crystal Astrolabe Lantern
+      document.getElementById("crystal-obelisk").addEventListener("click", e => {
+        e.stopPropagation();
+        audio.ensureContext();
+        audio.playStagChime();
+        spawnSupernovaBurst(894, 668, 18);
+        spawnShootingStar(780, 110);
+        showEggToast("星愿水晶灯 ✦", `把这盏永不熄灭的星灯送给${CARD_CONFIG.toName}，照亮你往后的每一个冬夜。`, 3400);
+      });
+
+      // Left Bonus Gift Cube (Star-Snow Aurora Magic)
+      const leftBox = document.getElementById("mini-box-left");
+      leftBox.addEventListener("click", e => {
+        e.stopPropagation();
+        audio.ensureContext();
+        audio.playStarCascade();
+        leftBox.classList.add("popped");
+        state.starSnowUntil = performance.now() + 9500;
+        spawnSupernovaBurst(580, 738, 24);
+        showEggToast(CARD_CONFIG.miniBoxLeft.title, CARD_CONFIG.miniBoxLeft.message);
+      });
+
+      // Right Bonus Gift Cube (Celestial Fireworks)
+      const rightBox = document.getElementById("mini-box-right");
+      rightBox.addEventListener("click", e => {
+        e.stopPropagation();
+        audio.ensureContext();
+        audio.playFirework();
+        rightBox.classList.add("popped");
+        spawnSupernovaBurst(820, 738, 22);
+        launchFirework(520, 200);
+        setTimeout(() => launchFirework(870, 180), 220);
+        setTimeout(() => launchFirework(700, 140), 460);
+        showEggToast(CARD_CONFIG.miniBoxRight.title, CARD_CONFIG.miniBoxRight.message);
+      });
+
+      // Supermoon -> Summon Sleigh Again
+      document.getElementById("moon-group").addEventListener("click", e => {
+        e.stopPropagation();
+        audio.ensureContext();
+        audio.playStarCascade();
+        flySantaSleigh(false);
+        showEggToast("星河雪橇巡航 🛷", "圣诞老人乘着星光驯鹿队，再次为小小余洒满好运星尘 ✨", 3000);
+      });
+
+      // Click Sky -> Meteor Streak
+      document.getElementById("sky-clickable").addEventListener("click", e => {
+        audio.ensureContext();
+        const pt = sceneSvg.createSVGPoint();
+        pt.x = e.clientX;
+        pt.y = e.clientY;
+        const ctm = sceneSvg.getScreenCTM();
+        if (!ctm) return;
+        const sp = pt.matrixTransform(ctm.inverse());
+        if (sp.y < 680) {
+          audio.playShootingStar();
+          spawnShootingStar(sp.x, sp.y);
+        }
+      });
+
+      document.getElementById("music-toggle-btn").addEventListener("click", () => audio.toggle());
+      document.getElementById("reopen-gift-btn").addEventListener("click", () => openKeepsakeModal());
+      document.getElementById("close-keepsake-btn").addEventListener("click", closeKeepsakeModal);
+      modal.addEventListener("click", e => { if (e.target === modal) closeKeepsakeModal(); });
+      document.addEventListener("keydown", e => { if (e.key === "Escape" && modal.classList.contains("open")) closeKeepsakeModal(); });
+
+      document.querySelectorAll(".ks-tab").forEach(btn => {
+        btn.addEventListener("click", () => switchKeepsakeTab(btn.dataset.tab));
+      });
+
+      const env = document.getElementById("sealed-envelope");
+      env.addEventListener("click", openLoveLetter);
+      env.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLoveLetter(); } });
+      document.getElementById("goto-globe-btn").addEventListener("click", () => switchKeepsakeTab("globe"));
+
+      const globeBox = document.getElementById("globe-svg-box");
+      globeBox.addEventListener("click", () => swirlSnowGlobe(true));
+      globeBox.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); swirlSnowGlobe(true); } });
+      document.getElementById("shake-globe-btn").addEventListener("click", () => swirlSnowGlobe(true));
+
+      document.getElementById("voucher-list").addEventListener("click", e => {
+        const btn = e.target.closest("[data-claim]");
+        if (btn) claimVoucher(btn.dataset.claim);
+      });
+    }
+
+    /* ================================================================
+       BOOT SEQUENCE
+       ================================================================ */
+    initCopy();
+    initStars();
+    initTreeNodes();
+    initSnowfall();
+    initSnowGlobe();
+    initParallaxAndCursorTrail();
+    bindAllEvents();
+    requestAnimationFrame(animateWorld);
+
+    setTimeout(() => {
+      document.getElementById("sky-header").classList.add("visible");
+      setStoryPrompt("星河驯鹿雪橇正划破极光而来，带着给小小余的礼物…");
+      flySantaSleigh(true);
+    }, 400);
+  </script>
+</body>
+</html>
